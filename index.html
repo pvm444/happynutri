@@ -989,6 +989,13 @@
   .legend-dot{width:12px;height:12px;border-radius:50%;flex:none;}
   .legend-note{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.4;}
 
+  .sp-kind{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;} .sp-kind.daily{background:rgba(137,207,240,.35);color:#1F6F99;} .sp-kind.stored{background:rgba(255,102,0,.14);color:#C94A00;}
+  .kind-chip{font-size:12px;margin-right:2px;}
+  .kind-head,.rda-group{display:flex;flex-direction:column;gap:2px;margin:16px 0 8px;padding:8px 12px;border-radius:12px;font-size:12px;line-height:1.4;color:var(--muted);}
+  .kind-head b,.rda-group b{font-family:'Fredoka',sans-serif;font-size:14px;color:var(--ink);}
+  .kind-head.daily,.rda-group.daily{background:rgba(137,207,240,.25);border-left:4px solid var(--sky);}
+  .kind-head.stored,.rda-group.stored{background:rgba(255,102,0,.10);border-left:4px solid var(--coral);}
+  .rda-group{margin:12px 0 4px;} .kind-head{margin-top:18px;}
   .pods-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:14px;margin-top:22px;}
   .pod{background:#F1F8FF;border:3px solid var(--line);border-radius:var(--radius-sm);padding:12px 8px;text-align:center;}
   .ring-svg{width:74px;height:74px;}
@@ -2517,6 +2524,16 @@
     {key:'omega3',    label:'Omega-3',    unit:'g',  dv:1.6,  color:'var(--sky)'},
   ];
 
+  /* Daily vs stored: water-soluble vitamins and most minerals need topping up every day;
+     fat-soluble vitamins, B12, iron, calcium and omega-3 are kept in body stores (liver, fat, bones). */
+  const NUT_STORED = new Set(['vitA','retinol','betacarotene','vitD2','vitD3','vitD','vitE','vitK1','vitK2','vitB12','iron','calcium','omega3']);
+  const nutKind = (key)=> NUT_STORED.has(key) ? 'stored' : 'daily';
+  const KIND_INFO = {
+    daily:{icon:'🔄', title:'Top up every day', short:'Daily', blurb:'The body keeps little of these (they wash out or get used quickly), so we need some every day.'},
+    stored:{icon:'🏦', title:'Body keeps a store', short:'Stored', blurb:'The body saves these in the liver, fat or bones, so steady intake over days and weeks matters more than any single day. Too much from supplements can build up — food is the safe way.'}
+  };
+  const kindChip = (key)=>'<span class="kind-chip '+nutKind(key)+'" title="'+KIND_INFO[nutKind(key)].title+'">'+KIND_INFO[nutKind(key)].icon+'</span>';
+
   /* ================= Daily nutrient needs (RDA sidebar) ================= */
   const RDA_AGE_GROUPS = ['1-3','4-8','9-13','14-18','19-50','51+'];
   const RDA_ICONS = {
@@ -3585,7 +3602,7 @@
     return '<div class="superpowers"><p class="tn-title">🦸 Superpowers <span>in 100 g</span></p><div class="sp-grid">'
       + top.map(x=>{ const sp = SUPERPOWERS[x.k];
           return '<div class="sp-card"><span class="sp-e">'+sp.e+'</span><b>'+sp.n+'</b><small>'+sp.d+'</small>'
-            + '<span class="sp-pct">'+Math.round(x.p)+'% of a day’s '+nutMeta(x.k).label.replace(/ \(.*\)$/,'')+'</span></div>'; }).join('')
+            + '<span class="sp-pct">'+Math.round(x.p)+'% of a day’s '+nutMeta(x.k).label.replace(/ \(.*\)$/,'')+'</span><span class="sp-kind '+nutKind(x.k)+'">'+KIND_INFO[nutKind(x.k)].icon+' '+(nutKind(x.k)==='daily'?'Needed daily':'Body stores it')+'</span></div>'; }).join('')
       + '</div></div>';
   }
 
@@ -3965,8 +3982,8 @@
       .filter(x=>x.pct>=1).sort((a,b)=>b.pct-a.pct).slice(0,3);
     if(!rows.length) return '';
     return '<div class="top-nuts"><p class="tn-title">Richest in</p>'
-      + rows.map(x=>'<div class="tn-row"><span class="tn-name">'+x.m.label+'</span><span class="tn-track"><span class="tn-fill" style="width:'+Math.min(100,x.pct).toFixed(0)+'%;background:'+x.m.color+'"></span></span><span class="tn-pct">'+Math.round(x.pct)+'%</span></div>').join('')
-      + '<p class="tn-note">% of daily value per 100 g</p></div>';
+      + rows.map(x=>'<div class="tn-row"><span class="tn-name">'+kindChip(x.m.key)+' '+x.m.label+'</span><span class="tn-track"><span class="tn-fill" style="width:'+Math.min(100,x.pct).toFixed(0)+'%;background:'+x.m.color+'"></span></span><span class="tn-pct">'+Math.round(x.pct)+'%</span></div>').join('')
+      + '<p class="tn-note">% of daily value per 100 g · 🔄 needed daily · 🏦 stored by the body</p></div>';
   }
 
   function renderDetail(){
@@ -3975,7 +3992,10 @@
     renderDiscoveryLine();
     const bloomHtml = buildBloom(fruit);
     const legend = MACROS.map(m=>'<div class="legend-item"><span class="legend-dot" style="background:'+m.color+'"></span>'+m.label+' — '+fruit.per100[m.key]+m.unit+'</div>').join('');
-    const pods = MICROS.filter(m=>fruit.per100[m.key]>0).map(m=>buildRing(fruit,m)).join('');
+    const podsHtml = ['daily','stored'].map(k=>{
+      const list = MICROS.filter(m=>fruit.per100[m.key]>0 && nutKind(m.key)===k).map(m=>buildRing(fruit,m)).join('');
+      return list ? '<div class="kind-head '+k+'"><b>'+KIND_INFO[k].icon+' '+KIND_INFO[k].title+'</b><span>'+KIND_INFO[k].blurb+'</span></div><div class="pods-grid">'+list+'</div>' : '';
+    }).join('');
     const zeroNuts = MICROS.filter(m=>!(fruit.per100[m.key]>0)).map(m=>m.label);
     const isFav = favItems.has(fruit.id);
     const seasonLabel = fruit.season.map(s=>{
@@ -4000,7 +4020,7 @@
       + '<div class="bloom-wrap">'+bloomHtml+'</div>'
       + '<div class="bloom-legend">'+legend+'<p class="legend-note">Petal length shows how this item ranks against everything else in the list for that nutrient — not the raw gram amount. Exact grams are labeled on each petal.</p></div>'
       + '</div>'
-      + '<div class="pods-grid">'+pods+'</div>'
+      + podsHtml
       + (zeroNuts.length ? '<p class="legend-note">None in this food: '+zeroNuts.join(', ')+'.</p>' : '')
       + '<div class="prep-tag">🍽️ <b>How to eat it:</b> '+fruit.prep+'</div>'
       + '<div><span class="season-tag">📅 In season: '+seasonLabel+'</span></div>'
@@ -6188,7 +6208,7 @@
       if(m.key==='vitD2') rdaRows.push({key:'vitD', label:'Vitamin D (total)', unit:'µg', combined:['vitD2','vitD3']});
       rdaRows.push(m);
     });
-    listEl.innerHTML = rdaRows.map(m=>{
+    const rowHtml = (m)=>{
       const target = RDA_DATA[m.key][rdaAge][rdaSex==='male'?'m':'f'];
       const row = '<span class="re">'+(RDA_ICONS[m.key]||'⭐')+'</span><span class="rn">'+m.label+'</span><span class="rv">'+target+' '+m.unit+'</span>';
       if(!food){
@@ -6202,7 +6222,11 @@
         + '<div class="rda-progress-track"><div class="rda-progress-fill" style="width:'+pctClamped.toFixed(0)+'%"></div></div>'
         + '<div class="rda-progress-label">'+have+' '+m.unit+' from '+food.emoji+' — '+Math.round(pct)+'%</div>'
         + '</div>';
-    }).join('');
+    };
+    listEl.innerHTML = ['daily','stored'].map(k=>
+      '<div class="rda-group '+k+'"><b>'+KIND_INFO[k].icon+' '+KIND_INFO[k].title+'</b><span>'+KIND_INFO[k].blurb+'</span></div>'
+      + rdaRows.filter(m=>nutKind(m.key)===k).map(rowHtml).join('')
+    ).join('');
   }
 
   /* ================= Renderers: Collect (badges) ================= */
