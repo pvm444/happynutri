@@ -878,6 +878,17 @@
   .yv-info small{display:block;color:var(--muted);margin:2px 0;} .yv-info p{margin:4px 0 8px;font-size:13px;} .yv-info a{font-size:12.5px;font-weight:700;color:var(--purple);} .yv-h{margin:18px 0 6px;font-family:'Fredoka',sans-serif;}
   #yogaTabs,#yogaPoseFilter{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;padding:2px 2px 6px;} #yogaTabs::-webkit-scrollbar,#yogaPoseFilter::-webkit-scrollbar{display:none;}
   #yogaTabs .type-btn,#yogaPoseFilter .type-btn{flex:none;padding:8px 14px;min-height:40px;font-size:13.5px;border-width:2px;}
+  /* ---------- Brain Boost ---------- */
+  .bn-banner{background:rgba(255,102,0,.12);border-left:4px solid var(--coral);padding:10px 12px;border-radius:10px;font-size:13px;margin:12px 0;}
+  .bn-age{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:13.5px;margin:6px 0 4px;} .bn-age input{width:80px;padding:6px 10px;min-height:0;font-size:14px;display:inline-block;margin-left:6px;}
+  .bn-h{font-family:'Fredoka',sans-serif;margin:22px 0 8px;font-size:18px;}
+  .bn-tip{background:#fff;border:2px solid var(--line);border-radius:14px;margin:8px 0;padding:10px 14px;} .bn-tip summary{cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none;font-size:14.5px;} .bn-tip summary::-webkit-details-marker{display:none;}
+  .bn-tip p{margin:8px 0 4px;color:var(--muted);font-size:13.5px;} .bn-tip ul{margin:4px 0 2px;padding-left:20px;font-size:13.5px;line-height:1.55;} .bn-e{font-size:26px;flex:none;}
+  .bn-food h4{margin:10px 0 6px;font-size:14px;} .bn-chips{display:flex;flex-wrap:wrap;gap:6px;} .bn-chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);} .bn-chip small{color:var(--muted);font-weight:600;} .bn-chip:hover{border-color:var(--coral);}
+  .bn-timer{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center;} .bn-timer .type-toggle{justify-content:center;} .bn-clock{font-family:'Fredoka',sans-serif;font-size:52px;font-weight:700;color:var(--purple);margin:6px 0;}
+  .bn-exam{padding-left:22px;font-size:14px;line-height:1.6;}
+  .bn-avoid{display:flex;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0;} .bn-avoid p{margin:2px 0 0;color:var(--muted);font-size:13px;line-height:1.5;}
+  .bn-src{margin-top:10px;font-size:12.5px;} .bn-src summary{cursor:pointer;font-weight:700;color:var(--purple);} .bn-src a{color:var(--purple);}
   .yg-note{font-size:12.5px;color:var(--muted);margin:10px 0;} .yg-food{margin-top:16px;background:rgba(137,207,240,.2);border-left:4px solid var(--sky);padding:10px 12px;border-radius:8px;font-size:13px;}
   @media (max-width:640px){ .yv-card{grid-template-columns:1fr;} .yp-ring{width:96px;height:96px;} .yp-emoji{font-size:38px;} }
   @media (prefers-reduced-motion:reduce){ .yp-emoji,.yp-bar i{transition:none;} }
@@ -990,6 +1001,13 @@
   .legend-note{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.4;}
 
   .sp-kind{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;} .sp-kind.daily{background:rgba(137,207,240,.35);color:#1F6F99;} .sp-kind.stored{background:rgba(255,102,0,.14);color:#C94A00;}
+  .kind-split{margin:14px 0;} .ks-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .ks-col{border-radius:14px;padding:10px 12px;} .ks-col.daily{background:rgba(137,207,240,.25);border:2px solid rgba(63,168,220,.45);} .ks-col.stored{background:rgba(255,102,0,.09);border:2px solid rgba(255,102,0,.35);}
+  .ks-h b{font-family:'Fredoka',sans-serif;font-size:14px;} .ks-b{font-size:11.5px;color:var(--muted);margin:2px 0 8px;line-height:1.35;}
+  .ks-row{display:grid;grid-template-columns:minmax(0,1fr) 46px 34px;gap:6px;align-items:center;font-size:12px;margin:5px 0;} .ks-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;}
+  .ks-track{height:7px;background:rgba(255,255,255,.8);border-radius:6px;overflow:hidden;} .ks-track i{display:block;height:100%;background:var(--sky);} .ks-col.stored .ks-track i{background:var(--coral);} .ks-p{text-align:right;font-weight:800;}
+  .ks-none{font-size:12px;color:var(--muted);margin:4px 0;}
+  @media (max-width:420px){.ks-grid{grid-template-columns:1fr;}}
   .kind-chip{font-size:12px;margin-right:2px;}
   .kind-head,.rda-group{display:flex;flex-direction:column;gap:2px;margin:16px 0 8px;padding:8px 12px;border-radius:12px;font-size:12px;line-height:1.4;color:var(--muted);}
   .kind-head b,.rda-group b{font-family:'Fredoka',sans-serif;font-size:14px;color:var(--ink);}
@@ -1632,6 +1650,7 @@
       <button class="subtab" data-psub="growth" type="button" style="--sub-c:var(--lime)">📏 Growth Tracker</button>
       <button class="subtab" data-psub="care" type="button" style="--sub-c:var(--purple)">🩺 Find Care</button>
       <button class="subtab" data-psub="yoga" type="button" style="--sub-c:var(--lime)">🧘 Yoga Time</button>
+      <button class="subtab" data-psub="brain" type="button" style="--sub-c:var(--sky)">🧠 Brain Boost</button>
       <button class="subtab" data-psub="videos" type="button" style="--sub-c:var(--pink)">📺 Health Videos</button>
       <button class="subtab" data-psub="faq" type="button" style="--sub-c:var(--mango)">💬 Common Questions</button>
       <button class="subtab" data-psub="buddy" type="button" style="--sub-c:var(--coral)">🤖 HappyNutri Buddy</button>
@@ -1752,6 +1771,41 @@
         </div>
         <div class="yg-food">🍌 <b>Yoga &amp; food:</b> have a light snack (banana, dates, a few nuts) 1–2 hours before, not a heavy meal. Sip water. Afterwards, add some protein and carbs — milk + fruit, curd rice, or an egg sandwich.</div>
         <p style="font-size:11px;color:var(--muted);margin-top:14px;">Yoga here is gentle movement for general wellbeing, not medical advice. Kids under 8 should practise with an adult nearby. Go slowly, never force a stretch, skip any pose that hurts, and check with a doctor first if there’s an injury or health condition.</p>
+      </div>
+    </section>
+
+    <section id="brainTab" hidden>
+      <div class="panel brain-panel">
+        <h2 class="section-h2">🧠 Brain Boost</h2>
+        <p style="margin-top:-10px;color:var(--muted);font-size:13.5px;">“Nootropics” are things people take to sharpen focus and memory. For kids and teens the safe, proven ones are <b>food, sleep, movement and calm</b> — not pills, powders or energy drinks.</p>
+        <div class="bn-banner">🚫 <b>Not for kids:</b> “smart pills”, nootropic supplements, caffeine pills and energy drinks. Ask a doctor before giving any supplement.</div>
+        <div class="bn-age"><label>Age <input class="search-input" id="brainAge" type="number" min="3" max="18" value="10" aria-label="Age"></label><span id="brainSleepLine"></span></div>
+
+        <h3 class="bn-h">✅ 9 brain-boosting habits</h3>
+        <div id="brainTips"></div>
+
+        <h3 class="bn-h">🍽️ Brain foods in this app</h3>
+        <p class="yg-note">Top foods from the app’s nutrient data (per 100 g). Tap one to open it in Explore. Eggs also bring choline, which the app doesn’t track.</p>
+        <div id="brainFoods"></div>
+
+        <h3 class="bn-h">⏱️ Focus sprint</h3>
+        <div class="bn-timer">
+          <div class="type-toggle" id="brainMins"><button class="type-btn active" data-bm="20" type="button">20 min</button><button class="type-btn" data-bm="25" type="button">25 min</button><button class="type-btn" data-bm="10" type="button">10 min</button></div>
+          <div class="bn-clock" id="brainTimer">20:00</div>
+          <div class="yp-bar"><i id="brainBar" style="width:0%"></i></div>
+          <div class="yp-controls"><button class="shuffle-btn" id="brainStart" type="button">▶ Start focus</button><button class="shuffle-btn" id="brainReset" type="button" style="background:#fff;color:var(--ink);border:2px solid var(--line)">↺ Reset</button></div>
+          <div class="buddy-tip" id="brainMsg" hidden>🎉 Sprint done! Take a <b>5-minute break</b>: stand up, sip water, stretch. <button class="shuffle-btn" id="brainToYoga" type="button" style="margin-left:6px">🧘 Desk Reset</button></div>
+          <p class="yg-note">Work on one thing, phone out of sight. Then break. Repeat up to 3–4 times with a longer rest.</p>
+        </div>
+
+        <h3 class="bn-h">📝 Exam-day plan</h3>
+        <ol class="bn-exam"><li><b>Night before:</b> light revision, a normal dinner, bag packed, in bed on time.</li><li><b>Morning:</b> a proper breakfast (e.g. oats or eggs + fruit) and a glass of water.</li><li><b>Before the paper:</b> one minute of Square Breathing from Yoga Time.</li><li><b>After:</b> a snack, a walk, and don’t replay every answer.</li></ol>
+
+        <h3 class="bn-h">⚠️ Skip these</h3>
+        <div id="brainAvoid"></div>
+
+        <p style="font-size:11.5px;color:var(--muted);margin-top:14px;">Research on diet and learning in children is still developing, so we don’t promise higher marks — these are healthy habits that support a growing brain. General information, not medical advice; talk to a paediatrician about attention, memory or sleep concerns.</p>
+        <details class="bn-src"><summary>Sources</summary><ul id="brainSources"></ul></details>
       </div>
     </section>
 
@@ -3606,6 +3660,19 @@
       + '</div></div>';
   }
 
+  /* Visible "needed daily vs stored" split, right in the food view */
+  function buildKindSplit(f){
+    const col = (k)=>{
+      const rows = MICROS.filter(m=>m.key!=='cal' && m.dv>0 && nutKind(m.key)===k && !['retinol','betacarotene','vitD2','vitD3','vitK2'].includes(m.key))
+        .map(m=>({m:m, pct:(f.per100[m.key]||0)/m.dv*100})).filter(x=>x.pct>=1).sort((a,b)=>b.pct-a.pct).slice(0,4);
+      return '<div class="ks-col '+k+'"><div class="ks-h"><b>'+KIND_INFO[k].icon+' '+KIND_INFO[k].title+'</b></div>'
+        + '<p class="ks-b">'+(k==='daily'?'Used up fast — need some every day.':'Saved in liver, fat & bones — steady intake counts.')+'</p>'
+        + (rows.length ? rows.map(x=>'<div class="ks-row"><span class="ks-n">'+x.m.label.replace(/ \(.*\)$/,'')+'</span><span class="ks-track"><i style="width:'+Math.min(100,x.pct).toFixed(0)+'%"></i></span><span class="ks-p">'+Math.round(x.pct)+'%</span></div>').join('') : '<p class="ks-none">Not a big source of these.</p>')
+        + '</div>';
+    };
+    return '<div class="kind-split"><p class="tn-title">🔄 Needed daily vs 🏦 stored <span>% of a day’s value in 100 g</span></p><div class="ks-grid">'+col('daily')+col('stored')+'</div></div>';
+  }
+
   /* ---------- Food Battle ---------- */
   const BATTLE_STATS = POWER_STATS.filter(s=>s.k!=='energy');
   function renderBattle(f, foeId){
@@ -4009,6 +4076,7 @@
       + '<div class="fact-strip">💡 <span>'+fruit.fact+'</span></div>'
       + buildPowerStats(fruit)
       + buildSuperpowers(fruit)
+      + buildKindSplit(fruit)
       + '<button class="battle-btn" type="button" data-battle="start">⚔️ Battle another '+(TYPE_WORD[fruit.type]||'food').replace(/s$/,'').replace('veggie','veggie')+'</button>'
       + '<div id="battleBox"></div>'
       + cookWithHtml(fruit)
@@ -6147,6 +6215,90 @@
     }
   }
 
+  /* ================= Brain Boost: food + habit tips (no pills, no caffeine) ================= */
+  const BRAIN_TIPS = [
+    {e:'😴', t:'Sleep is the #1 brain booster', d:'Sleep is when the brain files away what you learned. Short sleep is linked with attention, behaviour and learning problems.', do:['Keep the same bedtime and wake time, even at weekends.','Screens off 1 hour before bed; charge phones outside the bedroom.','A dark, cool room and a calm routine (try the Bedtime Wind-Down in Yoga Time).']},
+    {e:'🍳', t:'Never skip breakfast', d:'Slow-release energy (whole grains + protein) helps focus through the morning better than a sugary start.', do:['Try oats with milk and fruit, an egg sandwich, idli with sambar, or a veg paratha with curd.','Skip sweet cereal and fruit-drink “breakfasts” that spike then crash.','Pack a mid-morning snack: fruit and a few nuts.']},
+    {e:'🐟', t:'Feed the brain with smart fats', d:'The brain is about 60% fat. Omega-3 fats from fish, walnuts, flax and chia are linked with healthy brain development.', do:['Fish (or flax/chia/walnuts for vegetarians) a few times a week.','Add ground flaxseed or chia to oats, curd or smoothies.','Keep nuts whole only for kids over 5; chop or grind for younger ones.']},
+    {e:'🫐', t:'Eat the rainbow', d:'Berries, leafy greens, orange and red fruit and veg bring vitamins C, E, folate and plant antioxidants that protect brain cells.', do:['Aim for 3 colours at lunch and dinner.','Wash and cut fruit so it’s the easy snack choice.','Add a handful of spinach or methi to dal, rotis or omelettes.']},
+    {e:'🩸', t:'Don’t run low on iron, B12 and iodine', d:'Low iron and B12 can cause tiredness and trouble concentrating. Vegetarian kids need extra care with B12.', do:['Iron: lentils, rajma, chickpeas, ragi, spinach, jaggery in small amounts, eggs and meat.','Pair plant iron with vitamin C (lemon, guava, tomato).','If your child is often tired, pale or distracted, ask a doctor for a simple blood test — don’t guess with supplements.']},
+    {e:'💧', t:'Hydrate', d:'Even mild dehydration can make it harder to concentrate and can bring on headaches.', do:['A water bottle at the desk; sip all day.','Pale-yellow pee is the “enough water” sign.','Coconut water, buttermilk or fruit-infused water beat sugary drinks.']},
+    {e:'🏃', t:'Move to learn', d:'Exercise and yoga improve blood flow, mood and focus, and help you sleep better.', do:['At least 60 minutes of active play every day.','5-minute movement break between homework blocks.','Try the Desk Reset or Morning Wake-Up in Yoga Time.']},
+    {e:'📚', t:'Train it like a muscle', d:'Reading, puzzles, music, learning an instrument or a new language, and teaching someone else all build mental strength.', do:['Read for fun for 20 minutes daily.','Explain what you learned to a parent or sibling.','Mix subjects — switching topics keeps it fresh.']},
+    {e:'🧘', t:'Calm mind, clear mind', d:'Stress makes it harder to remember things. Slow breathing settles the body fast.', do:['Try Balloon Belly or Square Breathing for 1 minute before a test.','Talk worries out with a trusted adult.','Make time to just play and be bored — the brain needs downtime.']},
+  ];
+  const BRAIN_AVOID = [
+    {e:'⚡', t:'Energy drinks', d:'Pediatric groups say caffeine and stimulants in energy drinks have no place in the diets of children and adolescents. The American Academy of Child and Adolescent Psychiatry recommends no more than 100 mg of caffeine a day for ages 12–18 and avoiding energy drinks entirely.'},
+    {e:'💊', t:'“Smart pills” and nootropic supplements', d:'Memory, focus and “brain booster” pills and powders are not proven or tested as safe for growing kids. Only take any supplement or medicine if a doctor recommends it.'},
+    {e:'🍬', t:'Sugar rushes', d:'Sweets and sweet drinks give a quick spike and a crash. Pair any treat with real food.'},
+    {e:'🌙', t:'Late-night cramming', d:'Trading sleep for study time usually backfires — plan study blocks earlier and protect bedtime.'},
+  ];
+  const BRAIN_SOURCES = [
+    ['Energy drinks and kids (Johns Hopkins Medicine)','https://www.hopkinsmedicine.org/health/wellness-and-prevention/energy-drinks-and-kids'],
+    ['Sports and energy drinks for children and adolescents — Pediatrics 2011 (AAP)','https://pubmed.ncbi.nlm.nih.gov/21624882/'],
+    ['Recommended amount of sleep for pediatric populations — AASM consensus','https://pubmed.ncbi.nlm.nih.gov/27250809/'],
+    ['How lifestyle factors affect cognitive function and learning in children — Nutrients 2019','https://www.mdpi.com/2072-6643/11/8/1953'],
+  ];
+  const brain = {timer:null, left:0, total:0, running:false, mins:20};
+  function brainSleep(age){
+    if(age<=2) return '11–14 hours (including naps)'; if(age<=5) return '10–13 hours (including naps)'; if(age<=12) return '9–12 hours'; return '8–10 hours';
+  }
+  function brainTop(key, n){
+    return ITEMS.filter(f=>f.type!=='spice' && (f.per100[key]||0)>0).sort((a,b)=>(b.per100[key]||0)-(a.per100[key]||0)).slice(0,n||5);
+  }
+  function brainFoodRows(){
+    const groups = [['omega3','🐟 Omega-3 (smart fats)','g'],['iron','🩸 Iron (focus & energy)','mg'],['folate','🧬 Folate (B9)','µg'],['vitB12','🧠 Vitamin B12','µg'],['vitE','🛡️ Vitamin E (cell protection)','mg']];
+    return groups.map(g=>'<div class="bn-food"><h4>'+g[1]+'</h4><div class="bn-chips">'+brainTop(g[0],5).map(f=>'<button type="button" class="bn-chip" data-bfood="'+f.id+'" title="Open in Explore">'+f.emoji+' '+f.name+' <small>'+(Math.round(f.per100[g[0]]*100)/100)+g[2]+'</small></button>').join('')+'</div></div>').join('');
+  }
+  function brainFmt(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  function brainRenderTimer(){
+    const el = document.getElementById('brainTimer'); if(!el) return;
+    el.textContent = brainFmt(brain.left);
+    const bar = document.getElementById('brainBar'); if(bar) bar.style.width = (brain.total? (1-brain.left/brain.total)*100 : 0)+'%';
+    const btn = document.getElementById('brainStart'); if(btn) btn.textContent = brain.running ? '⏸ Pause' : (brain.left<brain.total?'▶ Resume':'▶ Start focus');
+  }
+  function brainTick(){
+    brain.left -= 1;
+    if(brain.left<=0){
+      clearInterval(brain.timer); brain.running=false; brain.left=0; brainRenderTimer();
+      try{ yogaChime(528,1.8,0.2); setTimeout(()=>yogaChime(660,1.8,0.15),400); }catch(e){}
+      const msg = document.getElementById('brainMsg'); if(msg){ msg.hidden=false; }
+      return;
+    }
+    brainRenderTimer();
+  }
+  function brainSetMins(m){
+    clearInterval(brain.timer); brain.running=false; brain.mins=m; brain.total=m*60; brain.left=brain.total;
+    const msg = document.getElementById('brainMsg'); if(msg) msg.hidden=true;
+    document.querySelectorAll('#brainMins .type-btn').forEach(b=>b.classList.toggle('active', parseInt(b.getAttribute('data-bm'),10)===m));
+    brainRenderTimer();
+  }
+  function brainStopAll(){ clearInterval(brain.timer); brain.running=false; }
+  let brainStarted = false;
+  function renderBrain(){
+    const age = parseInt((document.getElementById('brainAge')||{}).value,10) || 10;
+    const sl = document.getElementById('brainSleepLine'); if(sl) sl.innerHTML = '😴 A <b>'+age+'-year-old</b> needs about <b>'+brainSleep(age)+'</b> of sleep in every 24 hours.';
+    if(brainStarted) return;
+    brainStarted = true;
+    document.getElementById('brainTips').innerHTML = BRAIN_TIPS.map(t=>'<details class="bn-tip"><summary><span class="bn-e">'+t.e+'</span><b>'+bEsc(t.t)+'</b></summary><p>'+bEsc(t.d)+'</p><ul>'+t.do.map(x=>'<li>'+bEsc(x)+'</li>').join('')+'</ul></details>').join('');
+    document.getElementById('brainFoods').innerHTML = brainFoodRows();
+    document.getElementById('brainFoods').querySelectorAll('[data-bfood]').forEach(b=>b.addEventListener('click',()=>{ const id=b.getAttribute('data-bfood'); setMainTab('explore'); try{ onPick(id); }catch(e){} }));
+    document.getElementById('brainAvoid').innerHTML = BRAIN_AVOID.map(a=>'<div class="bn-avoid"><span class="bn-e">'+a.e+'</span><div><b>'+bEsc(a.t)+'</b><p>'+bEsc(a.d)+'</p></div></div>').join('');
+    document.getElementById('brainSources').innerHTML = BRAIN_SOURCES.map(s=>'<li><a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+bEsc(s[0])+'</a></li>').join('');
+    document.getElementById('brainAge').addEventListener('input',()=>renderBrain());
+    document.querySelectorAll('#brainMins [data-bm]').forEach(b=>b.addEventListener('click',()=>brainSetMins(parseInt(b.getAttribute('data-bm'),10))));
+    document.getElementById('brainStart').addEventListener('click',()=>{
+      if(brain.running){ clearInterval(brain.timer); brain.running=false; }
+      else { if(brain.left<=0) brainSetMins(brain.mins); try{ yogaAC(); }catch(e){} document.getElementById('brainMsg').hidden=true; brain.running=true; brain.timer=setInterval(brainTick,1000); }
+      brainRenderTimer();
+    });
+    document.getElementById('brainReset').addEventListener('click',()=>brainSetMins(brain.mins));
+    document.getElementById('brainToYoga').addEventListener('click',()=>{
+      setPlannersSub('yoga'); yogaStopAll(); yoga.sessionId='desk'; yogaReset(); yogaRenderSessions();
+    });
+    brainSetMins(20);
+  }
+
   function setPlannersSub(sub){
     plannersSub = sub;
     if(mainTab==='planners') setHash('#/planners/'+sub);
@@ -6161,7 +6313,9 @@
     document.getElementById('faqTab').hidden = sub!=='faq';
     document.getElementById('buddyTab').hidden = sub!=='buddy';
     document.getElementById('yogaTab').hidden = sub!=='yoga';
+    document.getElementById('brainTab').hidden = sub!=='brain';
     if(sub!=='yoga') yogaStopAll();
+    if(sub!=='brain') brainStopAll();
     if(sub==='today') renderToday();
     if(sub==='meal') renderMealPlanner();
     if(sub==='sick') renderSick();
@@ -6172,6 +6326,7 @@
     if(sub==='faq') renderFaq();
     if(sub==='buddy') renderBuddy();
     if(sub==='yoga') renderYoga();
+    if(sub==='brain') renderBrain();
   }
 
   /* ================= Renderer: RDA sidebar (always visible) ================= */
@@ -6900,7 +7055,7 @@
     if(tab==='planners') setPlannersSub(plannersSub);
     if(tab==='collect') renderCollect();
     if(tab==='home') renderHome();
-    closeSheet(); syncTopbarH(); if(tab!=='planners') yogaStopAll();
+    closeSheet(); syncTopbarH(); if(tab!=='planners'){ yogaStopAll(); brainStopAll(); }
     setHash('#/'+TAB_HASH[tab]+(tab==='planners'?'/'+plannersSub:tab==='discover'?'/'+discoverSub:''));
     showPageEnter(tab);
   }
