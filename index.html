@@ -848,6 +848,39 @@
   .buddy-tip{background:rgba(43,140,39,.12);border-left:4px solid var(--lime);padding:10px 12px;border-radius:8px;margin-top:10px;font-size:12.5px;}
   .buddy-warning{background:rgba(255,167,102,.16);border-left:4px solid var(--mango);padding:10px 12px;border-radius:8px;margin-top:10px;font-size:12.5px;}
   .buddy-loading{color:var(--muted);font-style:italic;}
+  /* ---------- Yoga Time ---------- */
+  .yg-opts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:12px 0;font-size:13px;font-weight:700;}
+  .yg-opts label{display:flex;align-items:center;gap:6px;cursor:pointer;} .yg-opts select{padding:6px 10px;min-height:0;font-size:13px;width:auto;}
+  .ys-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px;}
+  .ys-card{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;font-family:inherit;color:var(--ink);}
+  .ys-card.on{border-color:var(--coral);background:#FFF4EB;box-shadow:0 4px 14px rgba(255,102,0,.18);}
+  .ys-e{font-size:28px;} .ys-t{display:flex;flex-direction:column;} .ys-t b{font-family:'Fredoka',sans-serif;font-size:15px;} .ys-t small{color:var(--muted);font-size:11.5px;line-height:1.35;}
+  .yp-card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 18px;}
+  .yp-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+  .yp-ring{position:relative;width:120px;height:120px;flex:none;} .yp-ring svg{width:100%;height:100%;}
+  .yp-emoji{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:46px;transition:transform 1s linear;} .yp-emoji.big{position:static;font-size:64px;display:block;text-align:center;}
+  .yp-main{flex:1;min-width:160px;} .yp-step{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
+  .yp-name{margin:2px 0;font-family:'Fredoka',sans-serif;font-size:22px;} .yp-sk{font-size:12px;color:var(--muted);font-style:italic;}
+  .yp-time{font-family:'Fredoka',sans-serif;font-size:34px;font-weight:700;color:var(--purple);line-height:1.1;margin-top:4px;} .yp-phase{font-size:13px;color:var(--muted);}
+  .yp-howto{margin:12px 0 4px;padding-left:22px;font-size:14px;line-height:1.55;} .yp-howto li{margin:3px 0;}
+  .yp-controls{display:flex;gap:10px;justify-content:center;margin:14px 0 8px;}
+  .yp-btn{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--ink);}
+  .yp-btn.yp-main-btn{width:62px;height:62px;background:var(--coral);border-color:var(--coral);color:#fff;font-size:24px;box-shadow:0 6px 16px rgba(255,102,0,.35);}
+  .yp-btn:active{transform:scale(.94);} .yp-bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;} .yp-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--mango));transition:width .9s linear;}
+  .yp-meta{margin-top:8px;font-size:11.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px;align-items:center;} .yp-dot{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block;} .yp-dot.done{background:var(--lime);} .yp-dot.on{background:var(--coral);transform:scale(1.3);}
+  .yp-done{text-align:center;padding:8px;}
+  .yg-pose{background:#fff;border:2px solid var(--line);border-radius:14px;margin:8px 0;padding:10px 14px;} .yg-pose summary{cursor:pointer;display:flex;gap:10px;align-items:center;list-style:none;} .yg-pose summary::-webkit-details-marker{display:none;}
+  .yg-pose small{color:var(--muted);font-weight:600;} .yg-e{font-size:28px;flex:none;} .yg-ben{color:var(--muted);margin:8px 0;} .yg-pose ol,.yg-breath ol{margin:6px 0;padding-left:22px;font-size:14px;line-height:1.55;} .yg-say{margin-top:10px;}
+  .yg-breath{display:flex;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;} .yg-breath p{margin:2px 0 4px;color:var(--muted);font-size:13px;}
+  .yv-card{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:14px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;align-items:center;}
+  .yv-frame{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#FFB380,#89CFF0);border-radius:12px;overflow:hidden;} .yv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .yv-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;} .yv-play span{width:58px;height:58px;border-radius:50%;background:var(--coral);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.25);}
+  .yv-info small{display:block;color:var(--muted);margin:2px 0;} .yv-info p{margin:4px 0 8px;font-size:13px;} .yv-info a{font-size:12.5px;font-weight:700;color:var(--purple);} .yv-h{margin:18px 0 6px;font-family:'Fredoka',sans-serif;}
+  #yogaTabs,#yogaPoseFilter{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;padding:2px 2px 6px;} #yogaTabs::-webkit-scrollbar,#yogaPoseFilter::-webkit-scrollbar{display:none;}
+  #yogaTabs .type-btn,#yogaPoseFilter .type-btn{flex:none;padding:8px 14px;min-height:40px;font-size:13.5px;border-width:2px;}
+  .yg-note{font-size:12.5px;color:var(--muted);margin:10px 0;} .yg-food{margin-top:16px;background:rgba(137,207,240,.2);border-left:4px solid var(--sky);padding:10px 12px;border-radius:8px;font-size:13px;}
+  @media (max-width:640px){ .yv-card{grid-template-columns:1fr;} .yp-ring{width:96px;height:96px;} .yp-emoji{font-size:38px;} }
+  @media (prefers-reduced-motion:reduce){ .yp-emoji,.yp-bar i{transition:none;} }
   .buddy-badge{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:#EEF1F4;color:var(--muted);margin-left:6px;vertical-align:middle;}
   .buddy-badge.smart{background:rgba(255,102,0,.14);color:#C94A00;}
   .buddy-caret{display:inline-block;animation:buddyBlink 1s steps(2) infinite;color:var(--coral);}
@@ -1591,6 +1624,7 @@
       <button class="subtab" data-psub="travel" type="button" style="--sub-c:var(--sky)">✈️ Travel</button>
       <button class="subtab" data-psub="growth" type="button" style="--sub-c:var(--lime)">📏 Growth Tracker</button>
       <button class="subtab" data-psub="care" type="button" style="--sub-c:var(--purple)">🩺 Find Care</button>
+      <button class="subtab" data-psub="yoga" type="button" style="--sub-c:var(--lime)">🧘 Yoga Time</button>
       <button class="subtab" data-psub="videos" type="button" style="--sub-c:var(--pink)">📺 Health Videos</button>
       <button class="subtab" data-psub="faq" type="button" style="--sub-c:var(--mango)">💬 Common Questions</button>
       <button class="subtab" data-psub="buddy" type="button" style="--sub-c:var(--coral)">🤖 HappyNutri Buddy</button>
@@ -1676,6 +1710,41 @@
         <h2 class="section-h2">📺 Health & Nutrition Videos</h2>
         <p style="margin-top:-10px;color:var(--muted);font-size:13.5px;">This app can't embed or vet specific videos, so each row opens a YouTube search for a well-chosen topic instead — pick whichever result looks best to you.</p>
         <div class="video-table" id="videoTable"></div>
+      </div>
+    </section>
+
+    <section id="yogaTab" hidden>
+      <div class="panel yoga-panel">
+        <h2 class="section-h2">🧘 Yoga Time</h2>
+        <p style="margin-top:-10px;color:var(--muted);font-size:13.5px;">Guided sessions with a voice, chimes and a timer; step-by-step text for every pose; breathing games; and kid- and teen-friendly videos. Eyes closed? Turn the voice on and just listen.</p>
+        <div class="type-toggle" id="yogaTabs" role="tablist">
+          <button class="type-btn active" data-yt="sessions" type="button">▶ Guided sessions</button>
+          <button class="type-btn" data-yt="poses" type="button">📖 Poses (how-to)</button>
+          <button class="type-btn" data-yt="breath" type="button">🫧 Breathing</button>
+          <button class="type-btn" data-yt="videos" type="button">📺 Videos</button>
+        </div>
+        <div id="yoga-sessions">
+          <div class="yg-opts">
+            <label><input type="checkbox" id="yogaVoiceOn" checked> 🔊 Voice guide</label>
+            <label><input type="checkbox" id="yogaChimeOn" checked> 🔔 Chimes</label>
+            <label><input type="checkbox" id="yogaAmbientOn"> 🎵 Soft background tone</label>
+            <label>⏱ Hold <select id="yogaSpeed" class="search-input"><option value="0.7">Short</option><option value="1" selected>Normal</option><option value="1.4">Long</option></select></label>
+            <label hidden>🗣 <select id="yogaVoice" class="search-input"></select></label>
+          </div>
+          <div class="ys-list" id="yogaSessionList"></div>
+          <div class="yp-card" id="yogaPlayer"></div>
+        </div>
+        <div id="yoga-poses" hidden>
+          <div class="type-toggle" id="yogaPoseFilter" style="margin:10px 0"></div>
+          <div id="yogaPoseList"></div>
+        </div>
+        <div id="yoga-breath" hidden><div id="yogaBreathList"></div></div>
+        <div id="yoga-videos" hidden>
+          <p class="yg-note">Videos play from YouTube only when you press ▶ (nothing loads until then). If one is unavailable in your region, use “Search if unavailable”.</p>
+          <div id="yogaVideoList"></div>
+        </div>
+        <div class="yg-food">🍌 <b>Yoga &amp; food:</b> have a light snack (banana, dates, a few nuts) 1–2 hours before, not a heavy meal. Sip water. Afterwards, add some protein and carbs — milk + fruit, curd rice, or an egg sandwich.</div>
+        <p style="font-size:11px;color:var(--muted);margin-top:14px;">Yoga here is gentle movement for general wellbeing, not medical advice. Kids under 8 should practise with an adult nearby. Go slowly, never force a stretch, skip any pose that hurts, and check with a doctor first if there’s an injury or health condition.</p>
       </div>
     </section>
 
@@ -5717,6 +5786,347 @@
     }); }
   }
 
+  /* ================= Yoga Time: guided sessions, how-to text, breathing, videos ================= */
+  const YOGA_POSES = {
+    mountain:{name:'Mountain Pose', sk:'Tadasana', emoji:'🏔️', hold:20, level:'easy', ages:'All ages',
+      benefit:'Builds good posture and calm focus — the base for every other pose.',
+      steps:['Stand with feet hip-width apart, toes pointing forward.','Press all four corners of your feet into the floor and soften your knees.','Lengthen your spine and let your shoulders drop away from your ears.','Arms relaxed by your sides, palms facing forward. Look straight ahead.'],
+      breath:'Slow breaths in through the nose and out through the nose.', tip:'Imagine a string gently lifting the top of your head to the ceiling.'},
+    tree:{name:'Tree Pose', sk:'Vrksasana', emoji:'🌳', hold:20, level:'easy', ages:'5+',
+      benefit:'Trains balance and concentration, and strengthens ankles and legs.',
+      steps:['Stand tall in Mountain Pose and fix your eyes on one still spot.','Shift your weight onto your left foot.','Place the sole of your right foot on your left calf or inner thigh — never on the knee.','Bring your palms together at your chest, or grow your arms up like branches.','Hold, then switch sides.'],
+      breath:'Keep breathing slowly — wobbling is part of being a tree!', tip:'Keep your toes on the floor like roots if balancing is tricky, or stand near a wall.'},
+    chair:{name:'Chair Pose', sk:'Utkatasana', emoji:'🪑', hold:15, level:'medium', ages:'6+',
+      benefit:'Strengthens thighs, core and back — great before or after sport.',
+      steps:['Stand with feet together or hip-width apart.','Bend your knees and sit your hips back as if sitting on a chair.','Keep your chest lifted and weight in your heels.','Reach your arms forward or up by your ears.'],
+      breath:'Breathe steadily. If your legs shake, that’s the muscles getting strong.', tip:'Come up if you feel any knee pain; sit less deep.'},
+    warrior2:{name:'Warrior II', sk:'Virabhadrasana II', emoji:'🛡️', hold:20, level:'medium', ages:'6+',
+      benefit:'Builds leg strength, stamina and confidence.',
+      steps:['Step your feet wide apart, about one leg-length.','Turn your right foot out and keep your left foot slightly in.','Bend your right knee over your ankle.','Stretch your arms out wide at shoulder height and look over your right fingertips.','Hold, then switch sides.'],
+      breath:'Breathe like a brave warrior — strong, steady breaths.', tip:'Keep your front knee in line with your toes, never collapsing inward.'},
+    catcow:{name:'Cat–Cow', sk:'Marjaryasana–Bitilasana', emoji:'🐱', hold:30, level:'easy', ages:'All ages',
+      benefit:'Gently warms up and loosens the spine and neck.',
+      steps:['Come onto hands and knees, wrists under shoulders, knees under hips.','Breathe in: drop your belly and lift your chest and tail — Cow.','Breathe out: round your back up to the ceiling and tuck your chin — Cat.','Flow slowly between the two with your breath.'],
+      breath:'In for Cow, out for Cat.', tip:'Pad your knees with a folded blanket if the floor is hard.'},
+    downdog:{name:'Downward Dog', sk:'Adho Mukha Svanasana', emoji:'🐶', hold:20, level:'medium', ages:'6+',
+      benefit:'Stretches the back, hamstrings and calves and wakes up the arms.',
+      steps:['Start on hands and knees.','Tuck your toes and lift your hips up and back, making an upside-down V.','Press the floor away with your hands and keep your head relaxed between your arms.','Bend your knees as much as you like to keep your back long.'],
+      breath:'Slow breath in… long breath out like a dog’s sigh.', tip:'Pedal your feet, bending one knee then the other, to loosen tight legs.'},
+    cobra:{name:'Cobra Pose', sk:'Bhujangasana', emoji:'🐍', hold:15, level:'easy', ages:'5+',
+      benefit:'Strengthens the back and opens the chest — good after sitting at a desk.',
+      steps:['Lie on your tummy with hands under your shoulders and elbows hugging in.','Press the tops of your feet down.','Breathe in and lift your head and chest, keeping your elbows bent and shoulders away from ears.','Look forward. Lower down slowly as you breathe out.'],
+      breath:'Hiss like a gentle snake as you breathe out.', tip:'Keep your hips on the floor and stop lifting before it feels tight in the lower back.'},
+    child:{name:'Child’s Pose', sk:'Balasana', emoji:'🐚', hold:30, level:'easy', ages:'All ages',
+      benefit:'A calming rest that releases the back and quiets a busy mind.',
+      steps:['Kneel and sit back onto your heels, knees apart if comfy.','Fold forward and rest your forehead on the floor or on your fists.','Stretch your arms forward or let them rest back by your feet.','Soften your shoulders, jaw and belly.'],
+      breath:'Breathe into your back, like a balloon filling behind you.', tip:'Place a cushion under your forehead or between your knees and hips if needed.'},
+    butterfly:{name:'Butterfly Pose', sk:'Baddha Konasana', emoji:'🦋', hold:30, level:'easy', ages:'5+',
+      benefit:'Opens tight hips — helpful for kids who play football, run or sit a lot.',
+      steps:['Sit tall and bring the soles of your feet together.','Let your knees fall out to the sides.','Hold your feet or ankles and lengthen your spine.','Flap your knees gently like butterfly wings, or lean forward a little.'],
+      breath:'Slow and soft, like butterfly wings.', tip:'Sit on a folded blanket if your knees are far from the floor. Never push knees down with your hands.'},
+    bridge:{name:'Bridge Pose', sk:'Setu Bandhasana', emoji:'🌉', hold:15, level:'medium', ages:'7+',
+      benefit:'Strengthens legs, back and hips, and opens the chest.',
+      steps:['Lie on your back, knees bent, feet flat and hip-width apart.','Arms by your sides, palms down.','Press into your feet and lift your hips up.','Keep your neck relaxed and look at the ceiling. Lower slowly.'],
+      breath:'Breathe in as you lift, out as you lower.', tip:'Keep your head still — don’t turn it side to side when lifted.'},
+    fold:{name:'Seated Forward Fold', sk:'Paschimottanasana', emoji:'🙇', hold:25, level:'easy', ages:'6+',
+      benefit:'Stretches the back of the legs and calms the mind.',
+      steps:['Sit with legs stretched in front, a little bend in the knees is fine.','Sit tall and breathe in.','Breathe out and fold forward from your hips, reaching toward your feet.','Let your head hang heavy. Don’t force it.'],
+      breath:'Each breath out, relax a tiny bit more.', tip:'Loop a scarf or belt around your feet to hold if you can’t reach.'},
+    twist:{name:'Easy Seated Twist', sk:'Sukha Ardha Matsyendrasana', emoji:'🌀', hold:20, level:'easy', ages:'6+',
+      benefit:'Wakes up the spine and helps you feel refreshed after sitting.',
+      steps:['Sit cross-legged and tall.','Place your left hand on your right knee and your right hand behind you.','Breathe in and grow taller; breathe out and gently turn to look over your right shoulder.','Hold, then slowly come back and twist to the other side.'],
+      breath:'Grow tall on the in-breath, twist a little more on the out-breath.', tip:'Twist from the middle of your back, not by pulling with your arms.'},
+    boat:{name:'Boat Pose', sk:'Navasana', emoji:'⛵', hold:15, level:'hard', ages:'10+',
+      benefit:'Builds core strength for sport and good posture.',
+      steps:['Sit with knees bent and feet flat.','Lean back a little with a long spine.','Lift your feet so your shins are parallel to the floor.','Reach your arms forward. Keep your chest lifted.'],
+      breath:'Keep breathing — don’t hold your breath.', tip:'Hold the backs of your thighs or keep your toes on the floor if it’s too hard.'},
+    plank:{name:'Plank Pose', sk:'Phalakasana', emoji:'🪵', hold:15, level:'hard', ages:'10+',
+      benefit:'Strengthens arms, shoulders and core.',
+      steps:['Start on hands and knees, then step your feet back.','Hands under shoulders, body in one long line from head to heels.','Draw your belly in and press the floor away.','Look slightly forward. Lower your knees to rest any time.'],
+      breath:'Steady breath — no breath holding.', tip:'Knees-down plank is just as good for beginners.'},
+    rest:{name:'Resting Pose', sk:'Savasana', emoji:'😴', hold:45, level:'easy', ages:'All ages',
+      benefit:'Lets the body and brain soak up the good work. Great for sleep and calm.',
+      steps:['Lie on your back with legs relaxed and arms by your sides, palms up.','Close your eyes if you like.','Let your whole body feel heavy and soft.','Notice your breath moving in and out, without changing it.'],
+      breath:'Natural, easy breathing.', tip:'Cover up with a blanket if you feel chilly.'},
+  };
+  const YOGA_BREATH = {
+    belly:{name:'Balloon Belly Breathing', emoji:'🎈', desc:'Calms nerves before a test or at bedtime.',
+      steps:['Place one hand on your belly.','Breathe in through your nose for 4 — your belly grows like a balloon.','Breathe out slowly for 4 — the balloon shrinks.'], in:4, hold:0, out:4, hold2:0},
+    square:{name:'Square Breathing', emoji:'🟦', desc:'Equal counts to steady a racing mind.',
+      steps:['Breathe in for 4.','Hold gently for 4.','Breathe out for 4.','Hold gently for 4. Repeat.'], in:4, hold:4, out:4, hold2:4},
+    bee:{name:'Bumble Bee Breath', emoji:'🐝', desc:'A humming breath that feels soothing and is fun for younger kids.',
+      steps:['Breathe in through your nose.','As you breathe out, hum like a bee: “mmmmm”.','Feel the buzz in your head and chest. Repeat.'], in:4, hold:0, out:6, hold2:0},
+    flower:{name:'Flower & Candle', emoji:'🕯️', desc:'The easiest breath for the youngest yogis.',
+      steps:['Smell the flower — breathe in through your nose.','Blow out the candle — breathe out slowly through your mouth.'], in:3, hold:0, out:5, hold2:0},
+  };
+  const YOGA_SESSIONS = [
+    {id:'morning', name:'Morning Wake-Up', emoji:'🌅', mins:5, ages:'5–18', desc:'Gentle stretches to start the day bright.',
+      steps:[['breath','flower',30],['pose','mountain',20],['pose','catcow',30],['pose','downdog',20],['pose','cobra',15],['pose','child',25],['pose','tree',20,'Left side'],['pose','tree',20,'Right side'],['pose','mountain',20]]},
+    {id:'calm', name:'Calm Down Reset', emoji:'😌', mins:4, ages:'5–18', desc:'For nerves before exams, or after a big day.',
+      steps:[['breath','belly',45],['pose','child',30],['pose','butterfly',30],['pose','fold',30],['breath','square',40],['pose','rest',40]]},
+    {id:'desk', name:'Desk Reset', emoji:'🎒', mins:3, ages:'8–18', desc:'Quick seated and standing moves between homework.',
+      steps:[['pose','mountain',15],['pose','twist',20,'Right side'],['pose','twist',20,'Left side'],['pose','fold',20],['pose','chair',15],['breath','belly',30]]},
+    {id:'strong', name:'Strength & Stretch', emoji:'💪', mins:8, ages:'10–18', desc:'Core, legs and hips — handy for sporty teens.',
+      steps:[['pose','catcow',30],['pose','downdog',25],['pose','plank',15],['pose','cobra',15],['pose','chair',20],['pose','warrior2',20,'Right side'],['pose','warrior2',20,'Left side'],['pose','boat',15],['pose','bridge',20],['pose','twist',20,'Right side'],['pose','twist',20,'Left side'],['pose','rest',45]]},
+    {id:'bedtime', name:'Bedtime Wind-Down', emoji:'🌙', mins:6, ages:'5–18', desc:'Slow, sleepy stretches for a restful night.',
+      steps:[['breath','bee',40],['pose','butterfly',35],['pose','fold',35],['pose','child',35],['pose','bridge',15],['pose','rest',70]]},
+  ];
+  const YOGA_VIDEOS = [
+    {id:'7kgZnJqzNaU', title:'Yoga for Teens', by:'Yoga With Adriene', len:'~20 min', age:'Teens', desc:'A core-focused practice made for teenagers.'},
+    {id:'j7rKKpwdXNE', title:'10-Minute Yoga for Beginners', by:'Yoga With Adriene', len:'10 min', age:'10+', desc:'The easiest way to start — slow, clear and friendly.'},
+    {id:'CBko9JPMtHs', title:'20-Minute Kids Yoga Class', by:'Yoga Ed', len:'20 min', age:'5–12', desc:'A full beginner class with simple poses and breathing.'},
+    {id:'WhHmcA3DqJ4', title:'Beginner Morning Yoga Sequence for Kids', by:'Mindful Minutes', len:'short', age:'5–10', desc:'A bright morning flow for young kids.'},
+    {id:'5XCQfYsFa3Q', title:'Animal Yoga for Kids', by:'Smile and Learn', len:'short', age:'4–8', desc:'Copy the animals — roar like a lion, stretch like a cat.'},
+    {id:'A47zwWsjXgs', title:'4-Minute Yoga for Kids', by:'Fightmaster Yoga', len:'4 min', age:'5–12', desc:'A quick burst when there’s little time.'},
+  ];
+  const YOGA_SEARCHES = [
+    {t:'Cosmic Kids Yoga adventures', q:'Cosmic Kids Yoga', d:'Story-based yoga adventures for ages 3–9.'},
+    {t:'Kids yoga for calm & bedtime', q:'kids bedtime yoga calm relaxation', d:'Soothing videos for winding down.'},
+    {t:'Yoga for sports recovery (teens)', q:'yoga stretches for teens after sports', d:'Cool-down stretches after football, cricket or running.'},
+  ];
+
+  /* ---------- state ---------- */
+  const yoga = {sessionId:'morning', idx:0, left:0, total:0, running:false, timer:null, voice:true, chime:true, ambient:false, speed:1, voiceName:'', steps:[], ctx:null, amb:null, half:false, tab:'sessions', lockSentinel:null};
+
+  function yogaSession(){ return YOGA_SESSIONS.find(s=>s.id===yoga.sessionId) || YOGA_SESSIONS[0]; }
+  function yogaBuildSteps(){
+    const s = yogaSession();
+    yoga.steps = s.steps.map(st=>({type:st[0], id:st[1], secs:Math.max(10,Math.round(st[2]*yoga.speed)), side:st[3]||''}));
+  }
+  function yogaStepInfo(st){
+    if(st.type==='pose'){ const p = YOGA_POSES[st.id]; return {name:p.name+(st.side?' · '+st.side:''), emoji:p.emoji, steps:p.steps, breath:p.breath, tip:p.tip, sk:p.sk}; }
+    const b = YOGA_BREATH[st.id]; return {name:b.name, emoji:b.emoji, steps:b.steps, breath:b.desc, tip:'', sk:''};
+  }
+
+  /* ---------- audio: speech + chimes + ambient ---------- */
+  function yogaAC(){
+    if(!yoga.ctx){ try{ yoga.ctx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ yoga.ctx = null; } }
+    if(yoga.ctx && yoga.ctx.state==='suspended') yoga.ctx.resume();
+    return yoga.ctx;
+  }
+  function yogaChime(freq, dur, vol){
+    if(!yoga.chime) return; const ac = yogaAC(); if(!ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type='sine'; o.frequency.value = freq||660;
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.18,t+0.03); g.gain.exponentialRampToValueAtTime(0.0001,t+(dur||1.4));
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+(dur||1.4)+0.05);
+    const o2 = ac.createOscillator(), g2 = ac.createGain(); o2.type='sine'; o2.frequency.value=(freq||660)*2.01;
+    g2.gain.setValueAtTime(0.0001,t); g2.gain.exponentialRampToValueAtTime((vol||0.18)*0.35,t+0.03); g2.gain.exponentialRampToValueAtTime(0.0001,t+(dur||1.4)*0.7);
+    o2.connect(g2); g2.connect(ac.destination); o2.start(t); o2.stop(t+(dur||1.4));
+  }
+  function yogaAmbient(on){
+    const ac = yogaAC(); if(!ac) return;
+    if(on && !yoga.amb){
+      const master = ac.createGain(); master.gain.value = 0.0001; master.connect(ac.destination);
+      master.gain.exponentialRampToValueAtTime(0.05, ac.currentTime+2);
+      const oscs = [130.81, 196.0, 261.63].map((f,i)=>{ const o=ac.createOscillator(); o.type='sine'; o.frequency.value=f; const g=ac.createGain(); g.gain.value = 0.5/(i+1);
+        const lfo=ac.createOscillator(); lfo.frequency.value=0.08+0.03*i; const lg=ac.createGain(); lg.gain.value=0.25/(i+1); lfo.connect(lg); lg.connect(g.gain); lfo.start();
+        o.connect(g); g.connect(master); o.start(); return [o,lfo]; });
+      yoga.amb = {master, oscs};
+    } else if(!on && yoga.amb){
+      const a = yoga.amb; yoga.amb = null;
+      try{ a.master.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime+1); }catch(e){}
+      setTimeout(()=>{ a.oscs.forEach(([o,l])=>{ try{o.stop();l.stop();}catch(e){} }); try{a.master.disconnect();}catch(e){} }, 1200);
+    }
+  }
+  function yogaVoices(){ try{ return (window.speechSynthesis && speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang)); }catch(e){ return []; } }
+  function yogaSay(text){
+    if(!yoga.voice || !('speechSynthesis' in window) || !text) return;
+    try{
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.88; u.pitch = 1.05; u.volume = 1;
+      const v = yogaVoices().find(x=>x.name===yoga.voiceName); if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'en-IN'; }
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function yogaStopSpeech(){ try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+  async function yogaWake(on){
+    try{
+      if(on && 'wakeLock' in navigator && !yoga.lockSentinel){ yoga.lockSentinel = await navigator.wakeLock.request('screen'); }
+      else if(!on && yoga.lockSentinel){ await yoga.lockSentinel.release(); yoga.lockSentinel = null; }
+    }catch(e){}
+  }
+
+  /* ---------- player ---------- */
+  const yEl = (id)=>document.getElementById(id);
+  const yFmt = (s)=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  function yogaSpeakStep(st){
+    const info = yogaStepInfo(st);
+    if(st.type==='pose'){
+      yogaSay(info.name+'. '+info.steps.slice(0,3).join(' ')+' '+info.breath);
+    } else {
+      const b = YOGA_BREATH[st.id];
+      yogaSay(info.name+'. '+b.steps.join(' ')+' Let’s begin.');
+    }
+  }
+  function yogaRenderPlayer(){
+    const root = yEl('yogaPlayer'); if(!root) return;
+    if(!yoga.steps.length) yogaBuildSteps();
+    const st = yoga.steps[yoga.idx], info = yogaStepInfo(st);
+    const pct = yoga.total ? Math.max(0,Math.min(1,1-yoga.left/yoga.total)) : 0;
+    const R = 54, C = 2*Math.PI*R;
+    const totalSecs = yoga.steps.reduce((a,s)=>a+s.secs,0);
+    const doneSecs = yoga.steps.slice(0,yoga.idx).reduce((a,s)=>a+s.secs,0) + (yoga.total-yoga.left);
+    const isBreath = st.type==='breath';
+    root.innerHTML =
+      '<div class="yp-top"><div class="yp-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="var(--line)" stroke-width="8"/>'
+      +'<circle id="yRing" cx="60" cy="60" r="'+R+'" fill="none" stroke="var(--coral)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-pct)).toFixed(1)+'"/></svg>'
+      +'<div class="yp-emoji'+(isBreath?' pacer':'')+'" id="yEmoji">'+info.emoji+'</div></div>'
+      +'<div class="yp-main"><div class="yp-step">Step '+(yoga.idx+1)+' of '+yoga.steps.length+' · '+yogaSession().emoji+' '+bEsc(yogaSession().name)+'</div>'
+      +'<h3 class="yp-name">'+bEsc(info.name)+'</h3>'+(info.sk?'<div class="yp-sk">'+bEsc(info.sk)+'</div>':'')
+      +'<div class="yp-time" id="yTime" aria-live="off">'+yFmt(yoga.left)+'</div>'
+      +'<div class="yp-phase" id="yPhase" aria-live="polite">'+(isBreath?'Get ready…':bEsc(info.breath))+'</div></div></div>'
+      +'<ol class="yp-howto">'+info.steps.map(s=>'<li>'+bEsc(s)+'</li>').join('')+'</ol>'
+      +(info.tip?'<div class="buddy-tip">💡 '+bEsc(info.tip)+'</div>':'')
+      +'<div class="yp-controls"><button type="button" class="yp-btn" data-y="prev" aria-label="Previous">⏮</button>'
+      +'<button type="button" class="yp-btn yp-main-btn" data-y="toggle" aria-label="'+(yoga.running?'Pause':'Play')+'">'+(yoga.running?'⏸':'▶')+'</button>'
+      +'<button type="button" class="yp-btn" data-y="next" aria-label="Next">⏭</button>'
+      +'<button type="button" class="yp-btn" data-y="stop" aria-label="Stop and reset">⏹</button></div>'
+      +'<div class="yp-bar" aria-hidden="true"><i id="yBar" style="width:'+Math.round(doneSecs/totalSecs*100)+'%"></i></div>'
+      +'<div class="yp-meta">Total '+yFmt(totalSecs)+' · '+yoga.steps.map((s,i)=>'<span class="yp-dot'+(i<yoga.idx?' done':i===yoga.idx?' on':'')+'"></span>').join('')+'</div>';
+    root.querySelectorAll('[data-y]').forEach(b=>b.addEventListener('click',()=>{
+      const a = b.getAttribute('data-y');
+      if(a==='toggle') yogaToggle(); else if(a==='next') yogaGo(yoga.idx+1); else if(a==='prev') yogaGo(Math.max(0,yoga.idx-1)); else yogaReset();
+    }));
+  }
+  function yogaTickUI(){
+    const st = yoga.steps[yoga.idx]; if(!st) return;
+    const R=54, C=2*Math.PI*R, pct = yoga.total?1-yoga.left/yoga.total:0;
+    const ring = yEl('yRing'); if(ring) ring.setAttribute('stroke-dashoffset',(C*(1-pct)).toFixed(1));
+    const t = yEl('yTime'); if(t) t.textContent = yFmt(yoga.left);
+    const totalSecs = yoga.steps.reduce((a,s)=>a+s.secs,0), doneSecs = yoga.steps.slice(0,yoga.idx).reduce((a,s)=>a+s.secs,0)+(yoga.total-yoga.left);
+    const bar = yEl('yBar'); if(bar) bar.style.width = Math.round(doneSecs/totalSecs*100)+'%';
+    if(st.type==='breath'){
+      const b = YOGA_BREATH[st.id], cyc = b.in+b.hold+b.out+b.hold2, el = (yoga.total-yoga.left)%cyc;
+      let phase, scale;
+      if(el<b.in){ phase='Breathe in… '+(b.in-el); scale=1+0.35*(el/b.in); }
+      else if(el<b.in+b.hold){ phase='Hold… '+(b.in+b.hold-el); scale=1.35; }
+      else if(el<b.in+b.hold+b.out){ const e=el-b.in-b.hold; phase='Breathe out… '+(b.out-e); scale=1.35-0.35*(e/b.out); }
+      else { phase='Rest… '+(cyc-el); scale=1; }
+      const ph = yEl('yPhase'); if(ph) ph.textContent = phase;
+      const em = yEl('yEmoji'); if(em) em.style.transform = 'scale('+scale.toFixed(2)+')';
+      if(yoga.voice && (el===0||el===b.in||el===b.in+b.hold) && (yoga.total-yoga.left)>3){
+        yogaSay(el===0?'In':(el===b.in && b.hold?'Hold':'Out'));
+      }
+    }
+  }
+  function yogaStartStep(i, speak){
+    yoga.idx = i; const st = yoga.steps[i]; yoga.total = st.secs; yoga.left = st.secs; yoga.half = false;
+    yogaRenderPlayer();
+    yogaStopSpeech();
+    if(speak){ yogaChime(528,1.6,0.2); setTimeout(()=>{ if(yoga.running) yogaSpeakStep(st); }, 700); }
+  }
+  function yogaTick(){
+    if(!yoga.running) return;
+    yoga.left -= 1;
+    const st = yoga.steps[yoga.idx];
+    if(st.type==='pose' && !yoga.half && yoga.left===Math.floor(yoga.total/2)){ yoga.half = true; yogaSay(['Keep breathing.','Nice and steady.','You’re doing great.','Breathe slowly.'][yoga.idx%4]); }
+    if(yoga.left>0 && yoga.left<=3) yogaChime(880,0.25,0.08);
+    if(yoga.left<=0){
+      if(yoga.idx+1>=yoga.steps.length){ yogaFinish(); return; }
+      yogaStartStep(yoga.idx+1, true); return;
+    }
+    yogaTickUI();
+  }
+  function yogaToggle(){
+    if(yoga.running){ yoga.running=false; clearInterval(yoga.timer); yogaStopSpeech(); yogaWake(false); if(yoga.amb) yogaAmbient(false); yogaRenderPlayer(); return; }
+    yogaAC(); yoga.running = true; yogaWake(true);
+    if(!yoga.steps.length) yogaBuildSteps();
+    if(yoga.ambient) yogaAmbient(true);
+    const first = yoga.left===yoga.total && yoga.idx===0;
+    if(first){ yogaSay('Welcome to '+yogaSession().name+'. Find a comfy space. Let’s begin.'); }
+    yogaRenderPlayer();
+    clearInterval(yoga.timer);
+    if(first){ setTimeout(()=>{ if(yoga.running) yogaSpeakStep(yoga.steps[0]); }, 3200); }
+    else yogaSpeakStep(yoga.steps[yoga.idx]);
+    yoga.timer = setInterval(yogaTick, 1000);
+  }
+  function yogaGo(i){
+    if(i>=yoga.steps.length){ yogaFinish(); return; }
+    const wasRunning = yoga.running; yogaStartStep(i, wasRunning);
+  }
+  function yogaReset(){
+    yoga.running=false; clearInterval(yoga.timer); yogaStopSpeech(); yogaWake(false); yogaAmbient(false);
+    yogaBuildSteps(); yoga.idx=0; yoga.total=yoga.steps[0].secs; yoga.left=yoga.total; yogaRenderPlayer();
+  }
+  function yogaFinish(){
+    yoga.running=false; clearInterval(yoga.timer); yogaWake(false); yogaAmbient(false);
+    yogaChime(528,2.2,0.2); setTimeout(()=>yogaChime(660,2.2,0.15),500); setTimeout(()=>yogaChime(792,2.6,0.12),1000);
+    yogaSay('Wonderful work. Namaste. Remember to sip some water.');
+    let n = 0; try{ n = parseInt(localStorage.getItem('hn_yoga_sessions')||'0',10)+1; localStorage.setItem('hn_yoga_sessions',String(n)); }catch(e){}
+    const root = yEl('yogaPlayer');
+    root.innerHTML = '<div class="yp-done"><div class="yp-emoji big">🎉</div><h3>Session complete!</h3><p>'+bEsc(yogaSession().name)+' done — you’ve finished <b>'+n+'</b> yoga session'+(n===1?'':'s')+' on this device.</p>'
+      +'<div class="buddy-tip">🥛 <b>Refuel:</b> sip water, and if you’re hungry try banana + milk, a handful of nuts, or curd with fruit.</div>'
+      +'<div class="yp-controls"><button type="button" class="yp-btn yp-main-btn" data-y="again" aria-label="Do again">↻</button></div></div>';
+    root.querySelector('[data-y="again"]').addEventListener('click',yogaReset);
+  }
+  function yogaStopAll(){ if(yoga.running||yoga.amb){ yoga.running=false; clearInterval(yoga.timer); yogaStopSpeech(); yogaWake(false); yogaAmbient(false); } }
+
+  /* ---------- tabs ---------- */
+  function yogaRenderSessions(){
+    yEl('yogaSessionList').innerHTML = YOGA_SESSIONS.map(s=>
+      '<button type="button" class="ys-card'+(s.id===yoga.sessionId?' on':'')+'" data-ys="'+s.id+'"><span class="ys-e">'+s.emoji+'</span><span class="ys-t"><b>'+bEsc(s.name)+'</b><small>'+s.mins+' min · ages '+s.ages+'</small><small>'+bEsc(s.desc)+'</small></span></button>').join('');
+    yEl('yogaSessionList').querySelectorAll('[data-ys]').forEach(b=>b.addEventListener('click',()=>{ yogaStopAll(); yoga.sessionId=b.getAttribute('data-ys'); yogaReset(); yogaRenderSessions(); yEl('yogaPlayer').scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'nearest'}); }));
+  }
+  function yogaRenderPoses(){
+    const lvl = yoga.poseLevel || 'all';
+    const list = Object.keys(YOGA_POSES).filter(k=>lvl==='all'||YOGA_POSES[k].level===lvl);
+    yEl('yogaPoseFilter').innerHTML = [['all','All'],['easy','Easy'],['medium','Medium'],['hard','Teen / Hard']].map(x=>'<button type="button" class="type-btn'+(lvl===x[0]?' active':'')+'" data-yl="'+x[0]+'">'+x[1]+'</button>').join('');
+    yEl('yogaPoseFilter').querySelectorAll('[data-yl]').forEach(b=>b.addEventListener('click',()=>{ yoga.poseLevel=b.getAttribute('data-yl'); yogaRenderPoses(); }));
+    yEl('yogaPoseList').innerHTML = list.map(k=>{ const p=YOGA_POSES[k];
+      return '<details class="yg-pose"><summary><span class="yg-e">'+p.emoji+'</span><span><b>'+bEsc(p.name)+'</b> <small>'+bEsc(p.sk)+' · '+p.level+' · '+bEsc(p.ages)+'</small></span></summary>'
+       +'<p class="yg-ben">'+bEsc(p.benefit)+'</p><ol>'+p.steps.map(s=>'<li>'+bEsc(s)+'</li>').join('')+'</ol>'
+       +'<p><b>Breath:</b> '+bEsc(p.breath)+'</p><div class="buddy-warning">⚠️ '+bEsc(p.tip)+' Stop if anything hurts or you feel dizzy.</div>'
+       +'<button type="button" class="shuffle-btn yg-say" data-say="'+k+'">🔊 Read aloud</button></details>'; }).join('');
+    yEl('yogaPoseList').querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{ const p=YOGA_POSES[b.getAttribute('data-say')]; yogaStopSpeech(); const was=yoga.voice; yoga.voice=true; yogaSay(p.name+'. '+p.steps.join(' ')+' '+p.breath); yoga.voice=was; }));
+  }
+  function yogaRenderBreath(){
+    yEl('yogaBreathList').innerHTML = Object.keys(YOGA_BREATH).map(k=>{ const b=YOGA_BREATH[k];
+      return '<div class="yg-breath"><span class="yg-e">'+b.emoji+'</span><div><b>'+bEsc(b.name)+'</b><p>'+bEsc(b.desc)+'</p><ol>'+b.steps.map(s=>'<li>'+bEsc(s)+'</li>').join('')+'</ol><button type="button" class="shuffle-btn" data-br="'+k+'">▶ Try 1 minute</button></div></div>'; }).join('');
+    yEl('yogaBreathList').querySelectorAll('[data-br]').forEach(btn=>btn.addEventListener('click',()=>{
+      yogaStopAll(); YOGA_SESSIONS.find(s=>s.id==='quick')||YOGA_SESSIONS.push({id:'quick',name:'Breathing break',emoji:'🫧',mins:1,ages:'All',desc:'',steps:[]});
+      const q = YOGA_SESSIONS.find(s=>s.id==='quick'); q.steps=[['breath',btn.getAttribute('data-br'),60]]; yoga.sessionId='quick';
+      yogaSetTab('sessions'); yogaReset(); yogaToggle(); yEl('yogaPlayer').scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'nearest'});
+    }));
+  }
+  function yogaRenderVideos(){
+    yEl('yogaVideoList').innerHTML = YOGA_VIDEOS.map(v=>
+      '<div class="yv-card"><div class="yv-frame" data-vid="'+v.id+'"><button type="button" class="yv-play" data-play="'+v.id+'" aria-label="Play '+bEsc(v.title)+'"><span>▶</span></button></div>'
+      +'<div class="yv-info"><b>'+bEsc(v.title)+'</b><small>'+bEsc(v.by)+' · '+bEsc(v.len)+' · ages '+bEsc(v.age)+'</small><p>'+bEsc(v.desc)+'</p>'
+      +'<a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a> · <a href="https://www.youtube.com/results?search_query='+encodeURIComponent(v.by+' '+v.title)+'" target="_blank" rel="noopener noreferrer">Search if unavailable</a></div></div>').join('')
+      + '<h4 class="yv-h">More to explore</h4>'
+      + YOGA_SEARCHES.map(s=>'<div class="video-row"><span class="vr-emoji">🔎</span><div class="vr-body"><h4>'+bEsc(s.t)+'</h4><p>'+bEsc(s.d)+'</p></div><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(s.q)+'" target="_blank" rel="noopener noreferrer">▶️ Search YouTube</a></div>').join('');
+    yEl('yogaVideoList').querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>{
+      yogaStopAll(); const id=b.getAttribute('data-play'), fr=b.parentElement;
+      fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&modestbranding=1&autoplay=1" title="Yoga video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';
+    }));
+  }
+  function yogaSetTab(t){
+    yoga.tab = t;
+    document.querySelectorAll('#yogaTabs .type-btn').forEach(b=>b.classList.toggle('active', b.getAttribute('data-yt')===t));
+    ['sessions','poses','breath','videos'].forEach(k=>{ const el=yEl('yoga-'+k); if(el) el.hidden = k!==t; });
+    if(t!=='sessions' && yoga.running) { /* keep playing in background so audio-only works */ }
+  }
+  let yogaStarted = false;
+  function renderYoga(){
+    if(!yogaStarted){
+      yogaStarted = true;
+      yogaBuildSteps(); yoga.total = yoga.steps[0].secs; yoga.left = yoga.total;
+      yogaRenderSessions(); yogaRenderPoses(); yogaRenderBreath(); yogaRenderVideos(); yogaRenderPlayer();
+      document.querySelectorAll('#yogaTabs [data-yt]').forEach(b=>b.addEventListener('click',()=>yogaSetTab(b.getAttribute('data-yt'))));
+      yEl('yogaVoiceOn').addEventListener('change',e=>{ yoga.voice=e.target.checked; if(!yoga.voice) yogaStopSpeech(); });
+      yEl('yogaChimeOn').addEventListener('change',e=>{ yoga.chime=e.target.checked; });
+      yEl('yogaAmbientOn').addEventListener('change',e=>{ yoga.ambient=e.target.checked; if(yoga.running) yogaAmbient(yoga.ambient); });
+      yEl('yogaSpeed').addEventListener('change',e=>{ yoga.speed=parseFloat(e.target.value)||1; if(!yoga.running){ yogaReset(); } });
+      const vs = yEl('yogaVoice');
+      const fillVoices = ()=>{ const vl = yogaVoices(); vs.innerHTML = '<option value="">Default voice</option>'+vl.map(v=>'<option value="'+bEsc(v.name)+'">'+bEsc(v.name)+'</option>').join(''); vs.value = yoga.voiceName; vs.parentElement.hidden = !('speechSynthesis' in window); };
+      fillVoices(); try{ speechSynthesis.addEventListener('voiceschanged', fillVoices); }catch(e){}
+      vs.addEventListener('change',e=>{ yoga.voiceName=e.target.value; });
+      if(!('speechSynthesis' in window)) yEl('yogaVoiceOn').closest('label').title='Voice not supported on this device';
+      document.addEventListener('visibilitychange',()=>{ if(!document.hidden && yoga.running) yogaWake(true); });
+    }
+  }
+
   function setPlannersSub(sub){
     plannersSub = sub;
     if(mainTab==='planners') setHash('#/planners/'+sub);
@@ -5730,6 +6140,8 @@
     document.getElementById('videosTab').hidden = sub!=='videos';
     document.getElementById('faqTab').hidden = sub!=='faq';
     document.getElementById('buddyTab').hidden = sub!=='buddy';
+    document.getElementById('yogaTab').hidden = sub!=='yoga';
+    if(sub!=='yoga') yogaStopAll();
     if(sub==='today') renderToday();
     if(sub==='meal') renderMealPlanner();
     if(sub==='sick') renderSick();
@@ -5739,6 +6151,7 @@
     if(sub==='videos') renderVideos();
     if(sub==='faq') renderFaq();
     if(sub==='buddy') renderBuddy();
+    if(sub==='yoga') renderYoga();
   }
 
   /* ================= Renderer: RDA sidebar (always visible) ================= */
@@ -6463,7 +6876,7 @@
     if(tab==='planners') setPlannersSub(plannersSub);
     if(tab==='collect') renderCollect();
     if(tab==='home') renderHome();
-    closeSheet(); syncTopbarH();
+    closeSheet(); syncTopbarH(); if(tab!=='planners') yogaStopAll();
     setHash('#/'+TAB_HASH[tab]+(tab==='planners'?'/'+plannersSub:tab==='discover'?'/'+discoverSub:''));
     showPageEnter(tab);
   }
