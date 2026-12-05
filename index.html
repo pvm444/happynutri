@@ -879,6 +879,23 @@
   #yogaTabs,#yogaPoseFilter{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;padding:2px 2px 6px;} #yogaTabs::-webkit-scrollbar,#yogaPoseFilter::-webkit-scrollbar{display:none;}
   #yogaTabs .type-btn,#yogaPoseFilter .type-btn{flex:none;padding:8px 14px;min-height:40px;font-size:13.5px;border-width:2px;}
   /* ---------- Brain Boost ---------- */
+  /* ---------- Happy Day ---------- */
+  .hd-hero{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,102,0,.12),rgba(137,207,240,.3));border-radius:18px;padding:14px 16px;margin:12px 0;}
+  .hd-ring{--p:0;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--coral) calc(var(--p)*1%),rgba(255,255,255,.8) 0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;flex:none;}
+  .hd-ring::before{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%;} .hd-ring b,.hd-ring small{position:relative;line-height:1;} .hd-ring b{font-family:'Fredoka',sans-serif;font-size:26px;} .hd-ring small{font-size:10px;color:var(--muted);margin-top:2px;}
+  .hd-hero-t{flex:1;min-width:180px;} .hd-hero-t h3{margin:0 0 4px;font-family:'Fredoka',sans-serif;font-size:17px;} .hd-streak{font-size:14px;font-weight:700;} .hd-hero-t small{color:var(--muted);}
+  .hd-age{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin:6px 0 10px;} .hd-age select{width:auto;padding:5px 10px;min-height:0;font-size:13px;} .hd-age small{color:var(--muted);font-weight:500;}
+  .hd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;}
+  .hd-tile{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;} .hd-tile.done{border-color:var(--lime);background:#F4FBF3;}
+  .hd-t{display:flex;gap:10px;align-items:center;margin-bottom:8px;} .hd-t b{font-family:'Fredoka',sans-serif;font-size:15px;display:block;} .hd-t small{color:var(--muted);font-size:11.5px;} .hd-e{font-size:26px;} .hd-tick{margin-left:auto;font-size:18px;}
+  .hd-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;} .hd-v{font-family:'Fredoka',sans-serif;font-size:17px;min-width:70px;text-align:center;}
+  .hd-b{border:2px solid var(--line);background:#fff;border-radius:999px;min-width:40px;height:38px;padding:0 12px;font-size:14px;font-weight:800;cursor:pointer;color:var(--ink);font-family:inherit;} .hd-b.plus{background:var(--coral);border-color:var(--coral);color:#fff;} .hd-b:active{transform:scale(.94);}
+  .hd-glasses{display:flex;flex-wrap:wrap;gap:3px;} .hd-glass{font-size:20px;filter:grayscale(1);opacity:.3;transition:.2s;} .hd-glass.on{filter:none;opacity:1;}
+  .hd-colors{display:flex;flex-wrap:wrap;gap:6px;} .hd-color{display:flex;align-items:center;gap:5px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);} .hd-color.on{background:rgba(255,102,0,.14);border-color:var(--coral);}
+  .hd-bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;} .hd-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--mango));transition:width .3s;}
+  .hd-link{margin-top:8px;border:none;background:none;color:var(--purple);font-weight:800;font-size:12.5px;cursor:pointer;padding:0;font-family:inherit;}
+  .hd-week{display:flex;gap:8px;align-items:flex-end;} .hd-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:700;} .hd-day small{color:var(--muted);} .hd-day.today span{color:var(--coral);}
+  .hd-col{width:100%;max-width:38px;height:70px;background:var(--line);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden;} .hd-col i{display:block;width:100%;background:var(--sky);border-radius:8px;} .hd-col i.ok{background:var(--lime);}
   .bn-banner{background:rgba(255,102,0,.12);border-left:4px solid var(--coral);padding:10px 12px;border-radius:10px;font-size:13px;margin:12px 0;}
   .bn-age{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;font-size:13.5px;margin:6px 0 4px;} .bn-age input{width:80px;padding:6px 10px;min-height:0;font-size:14px;display:inline-block;margin-left:6px;}
   .bn-h{font-family:'Fredoka',sans-serif;margin:22px 0 8px;font-size:18px;}
@@ -1074,6 +1091,9 @@
   .badge.veg{background:rgba(43,140,39,.18);color:#4f8a1f;}
   .badge.nonveg{background:rgba(229,72,77,.12);color:var(--bad);}
   .badge.diff{background:rgba(63,168,220,.15);color:var(--sky);}
+  .badge.kidchef{background:rgba(255,102,0,.15);color:#C94A00;} .badge.nofire{background:rgba(137,207,240,.3);color:#1F6F99;}
+  .kc-toggle[aria-pressed="true"]{background:var(--coral);color:#fff;border-color:var(--coral);}
+  .kc-box{background:rgba(255,102,0,.08);border-left:4px solid var(--coral);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13px;} .kc-box p{margin:4px 0;} .kc-box summary{cursor:pointer;font-weight:700;color:var(--purple);margin-top:4px;} .kc-box ul{margin:6px 0;padding-left:20px;line-height:1.5;}
   .badge.fill{background:rgba(255,167,102,.2);color:#a15c00;}
   .recipe-meta{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:8px;}
   .recipe-note{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:10px;line-height:1.4;}
@@ -1578,6 +1598,7 @@
           </div>
         </details>
       </div>
+      <div class="recipe-filter-row" style="margin:6px 0 2px"><button class="compare-toggle kc-toggle" id="kidChefBtn" type="button" aria-pressed="false">🔪 Kid Chef 10+ · No-fire chaats</button></div>
       <p class="recipe-count" id="recipeCount"></p>
       <div class="recipe-grid" id="recipeGrid"></div>
     </div>
@@ -1644,6 +1665,7 @@
   <section id="plannersTab" hidden>
     <nav class="discover-subnav" id="plannersSubnav">
       <button class="subtab active" data-psub="today" type="button" style="--sub-c:var(--coral)">👪 Today</button>
+      <button class="subtab" data-psub="happy" type="button" style="--sub-c:var(--mango)">🌟 Happy Day</button>
       <button class="subtab" data-psub="meal" type="button" style="--sub-c:var(--lime)">🗓️ Meal Planner</button>
       <button class="subtab" data-psub="sick" type="button" style="--sub-c:var(--coral)">🤒 Sick Day</button>
       <button class="subtab" data-psub="travel" type="button" style="--sub-c:var(--sky)">✈️ Travel</button>
@@ -1661,6 +1683,14 @@
         <h2 class="section-h2">👪 Today for my kids</h2>
         <p class="mp-intro">Are your kids getting enough today, and what should you cook next? Add them once. Everything is worked out for their age and saved on this device.</p>
         <div class="tk-body"></div>
+      </div>
+    </section>
+
+    <section id="happyTab" hidden>
+      <div class="panel happy-panel">
+        <h2 class="section-h2">🌟 Happy Day</h2>
+        <p style="margin-top:-10px;color:var(--muted);font-size:13.5px;">Five small habits that make a happy, healthy day — water, a rainbow plate, sleep, movement and focus. Do 3 or more to keep your streak alive. Yoga sessions and focus sprints are counted for you.</p>
+        <div id="happyBody"></div>
       </div>
     </section>
 
@@ -3221,7 +3251,7 @@
       note:'Cool rice noodles in a creamy peanut-lime sauce, with edamame for plant protein.',
       ingredients:['150 g rice noodles', '1 cup shelled edamame', '1 carrot, cut into thin strips', '1/2 cucumber, cut into thin strips', '3 tbsp peanut butter', '1 tbsp soy sauce', '1 tbsp lime juice', '1 tbsp honey', '1/2 clove garlic, grated', 'A little grated ginger', 'Sesame seeds, to finish'],
       steps:['Soak or cook the noodles as the pack says; rinse cold and drain.', 'Boil edamame for 3 minutes and cool.', 'Whisk peanut butter, soy sauce, lime, honey, garlic, ginger and warm water into a smooth sauce.', 'Toss noodles, edamame, carrot and cucumber with the sauce.', 'Sprinkle with sesame seeds.']},
-    {id:'fruit-chaat', name:'Fruit Chaat', emoji:'🍎', cuisine:'indian', diet:'veg', difficulty:'easy', time:'10 min', serves:'3', filling:'moderate',
+    {id:'fruit-chaat', name:'Fruit Chaat', emoji:'🍎', cuisine:'indian', diet:'veg', difficulty:'easy', time:'10 min', serves:'3', filling:'moderate', kidChef:true, noFire:true, knifeJobs:['Dice the apple','Slice the banana','Cube the papaya'],
       meal:['snack', 'breakfast'], foods:{apple:60, banana:40, papaya:48, pomegranate:29, orange:43, lime:2, cuminseeds:0.2}, extras:['Chaat masala', 'Black salt'],
       note:'A tangy, spiced fruit bowl — a fun way to eat three or four fruits at once.',
       ingredients:['1 apple, diced', '1 banana, sliced', '1 cup papaya, cubed', '1/2 cup pomegranate seeds', '1 orange, segmented', '1 tsp lime juice', '1/4 tsp roasted cumin powder', 'A pinch of chaat masala and black salt'],
@@ -3311,6 +3341,60 @@
       note:'Thin-sliced beef and broccoli in a glossy sauce — a big hit of iron, zinc and vitamin C.',
       ingredients:['450 g lean beef, thinly sliced', '1 tbsp cornstarch', '2 tbsp oil', '1 head broccoli, cut into florets', '3 cloves garlic, minced', '1 tsp ginger, grated', '3 tbsp soy sauce', '1 tbsp honey', '1/2 cup water', 'Sesame seeds, to finish', 'Cooked rice, to serve'],
       steps:['Toss beef with cornstarch.', 'Sear beef in hot oil in batches for 1–2 minutes; set aside.', 'Stir-fry broccoli with a splash of water until bright green and tender-crisp.', 'Add garlic, ginger, soy sauce, honey and water, then return the beef.', 'Simmer 1 minute until glossy; sprinkle with sesame and serve with rice.']},
+    {id:"kachumber-chaat", name:"Kachumber Chaat", emoji:"🥒", cuisine:'indian', diet:'veg', difficulty:'easy', time:"10 min", serves:"2", filling:"moderate", kidChef:true, noFire:true,
+      meal:["snack", "lunch"], foods:{cucumber:100, tomato:60, onion:20, peanut:10, lemon:5, cilantro:2, cuminseeds:0.2}, extras:["Chaat masala", "Black salt"],
+      note:"Crunchy, juicy and zingy — the easiest knife-skills chaat to start with, and no stove needed.",
+      knifeJobs:["Slice and dice the cucumber", "Dice the tomato", "Dice the onion"],
+      ingredients:["1 cucumber", "2 tomatoes", "1/2 small onion", "2 tbsp roasted peanuts", "1/2 lemon, juiced", "Small handful of coriander leaves", "1/4 tsp roasted cumin powder", "Chaat masala and black salt to taste"],
+      steps:["Wash all the vegetables and pat dry.", "Cut the cucumber into thin rounds, then into small cubes.", "Halve each tomato, scoop out the watery seeds with a spoon, then dice the flesh.", "Peel and finely dice the onion.", "Tear the coriander leaves with your fingers.", "Mix everything in a bowl, add lemon juice, cumin, chaat masala and black salt.", "Top with peanuts just before eating so they stay crunchy."]},
+    {id:"rainbow-veg-chaat", name:"Rainbow Veggie Chaat", emoji:"🌈", cuisine:'indian', diet:'veg', difficulty:'easy', time:"15 min", serves:"3", filling:"moderate", kidChef:true, noFire:true,
+      meal:["snack", "lunch"], foods:{carrot:40, redcabbage:30, bellpepper:30, cucumber:40, radish:15, lime:5, sesameseed:3, cilantro:2}, extras:["Chaat masala"],
+      note:"Five colours in one bowl — a great way to try a new veggie every time.",
+      knifeJobs:["Matchstick the carrot", "Shred the cabbage", "Slice the pepper strips"],
+      ingredients:["1 carrot", "1/4 red cabbage", "1 bell pepper (any colour)", "1/2 cucumber", "2 radishes", "1 lime, juiced", "1 tsp sesame seeds", "Chaat masala and a pinch of salt"],
+      steps:["Wash and peel the carrot; grate it with a box grater OR cut into thin matchsticks.", "Shred the red cabbage into thin strips.", "Cut the bell pepper in half, remove the seeds, and slice into thin strips.", "Slice the cucumber and radishes into thin rounds.", "Toss everything with lime juice, chaat masala and salt.", "Sprinkle with sesame seeds and serve."]},
+    {id:"chana-chaat", name:"Chana Chaat", emoji:"🥗", cuisine:'indian', diet:'veg', difficulty:'easy', time:"10 min", serves:"2", filling:"high", kidChef:true, noFire:true,
+      meal:["snack", "lunch"], foods:{chickpea:80, onion:20, tomato:40, cucumber:30, pomegranate:10, lemon:5, cilantro:2}, extras:["Chaat masala", "Roasted cumin powder"],
+      note:"A protein-packed chaat made with ready-cooked chickpeas (boiled earlier or from a can), so no fire is needed today.",
+      knifeJobs:["Dice the onion", "Dice the tomato", "Dice the cucumber"],
+      ingredients:["1 cup ready-cooked chickpeas (boiled earlier or canned, rinsed)", "1/2 small onion", "1 tomato", "1/2 cucumber", "2 tbsp pomegranate seeds", "1/2 lemon, juiced", "Coriander leaves", "Chaat masala, roasted cumin and salt"],
+      steps:["Drain and rinse the chickpeas well in a sieve.", "Dice the onion, tomato and cucumber into small, even pieces.", "Mix the chickpeas and vegetables in a bowl.", "Add lemon juice, chaat masala, cumin and salt; stir well.", "Top with pomegranate seeds and coriander."]},
+    {id:"poha-chaat", name:"Soaked Poha Chaat", emoji:"🍚", cuisine:'indian', diet:'veg', difficulty:'easy', time:"15 min", serves:"2", filling:"high", kidChef:true, noFire:true,
+      meal:["snack", "breakfast"], foods:{poha:40, tomato:30, onion:15, carrot:15, peanut:10, lemon:5, cilantro:2}, extras:["Chaat masala", "Turmeric (a pinch)"],
+      note:"Thick poha softens in cold water — no cooking at all — then gets topped with fresh, crunchy veggies.",
+      knifeJobs:["Dice the tomato", "Dice the onion"],
+      ingredients:["1 cup thick poha (flattened rice)", "1 small tomato", "1/2 small onion", "1/2 carrot", "2 tbsp roasted peanuts", "1/2 lemon, juiced", "Coriander leaves", "Chaat masala, salt and a pinch of turmeric"],
+      steps:["Rinse the poha in a sieve under cool water for 10 seconds.", "Sprinkle with a little water and leave it for 10 minutes until soft (no heat needed).", "Meanwhile dice the tomato and onion and grate the carrot.", "Fluff the poha with a fork and add the veggies, peanuts and lemon juice.", "Season with chaat masala, salt and turmeric; mix gently."]},
+    {id:"watermelon-cooler-chaat", name:"Watermelon Cooler Chaat", emoji:"🍉", cuisine:'indian', diet:'veg', difficulty:'easy', time:"10 min", serves:"2", filling:"light", kidChef:true, noFire:true,
+      meal:["snack"], foods:{watermelon:150, cucumber:40, lime:4, cilantro:1, blackpepper:0.1}, extras:["Black salt", "Chaat masala"],
+      note:"Cool, hydrating and a little tangy — perfect after sport or on a hot afternoon.",
+      knifeJobs:["Cube the watermelon", "Cube the cucumber"],
+      ingredients:["2 cups watermelon", "1/2 cucumber", "1 lime, juiced", "A few coriander leaves", "A pinch of black salt, chaat masala and black pepper"],
+      steps:["Cut the watermelon into slices, then into cubes; pick out any seeds.", "Peel the cucumber if you like, then cut it into similar cubes.", "Mix both in a bowl and squeeze over the lime juice.", "Sprinkle with black salt, chaat masala and a little pepper.", "Chill for 10 minutes if you can, then serve."]},
+    {id:"guava-masala-chaat", name:"Guava Masala Chaat", emoji:"🍈", cuisine:'indian', diet:'veg', difficulty:'easy', time:"8 min", serves:"2", filling:"moderate", kidChef:true, noFire:true,
+      meal:["snack"], foods:{guava:120, lime:4, redchilipowder:0.2, cilantro:1}, extras:["Chaat masala", "Black salt"],
+      note:"Street-style guava with a zesty masala kick — packed with vitamin C.",
+      knifeJobs:["Wedge the guavas"],
+      ingredients:["2 firm guavas", "1/2 lime, juiced", "A pinch of red chilli powder", "Chaat masala and black salt", "Coriander leaves"],
+      steps:["Wash the guavas well.", "Cut each guava into quarters, then slice into thin wedges.", "Toss with lime juice.", "Sprinkle chaat masala, black salt and a pinch of chilli (less for little tongues!).", "Garnish with coriander and eat fresh."]},
+    {id:"tropical-fruit-nut-chaat", name:"Tropical Fruit & Nut Chaat", emoji:"🍍", cuisine:'indian', diet:'veg', difficulty:'easy', time:"12 min", serves:"3", filling:"moderate", kidChef:true, noFire:true,
+      meal:["snack", "breakfast"], foods:{pineapple:60, mango:60, kiwi:40, pomegranate:20, lime:3, almond:8}, extras:["Chaat masala"],
+      note:"Sweet, sour and crunchy: juicy tropical fruit with a handful of almonds.",
+      knifeJobs:["Cube the pineapple", "Cube the mango", "Chop the almonds"],
+      ingredients:["1 cup pineapple", "1 ripe mango", "1 kiwi", "2 tbsp pomegranate seeds", "1 tbsp chopped almonds", "1/2 lime, juiced", "A pinch of chaat masala"],
+      steps:["Cut the pineapple into small cubes (ask an adult to remove the skin and core first).", "Slice the mango cheeks off the stone, score into a grid with the knife, and scoop out the cubes.", "Peel the kiwi and cut into half-moons.", "Roughly chop the almonds on a board with a slow, rocking motion.", "Combine everything with lime juice and a pinch of chaat masala; top with pomegranate."]},
+    {id:"apple-pear-crunch-chaat", name:"Apple & Pear Crunch Chaat", emoji:"🍐", cuisine:'indian', diet:'veg', difficulty:'easy', time:"8 min", serves:"2", filling:"light", kidChef:true, noFire:true,
+      meal:["snack"], foods:{apple:80, pear:60, lime:3, walnut:8, cinnamon:0.2}, extras:["Chaat masala (optional)"],
+      note:"Crisp fruit, a squeeze of lime and walnut crunch — a lunchbox-friendly chaat.",
+      knifeJobs:["Core and dice the apple", "Core and dice the pear", "Chop the walnuts"],
+      ingredients:["1 apple", "1 pear", "1/2 lime, juiced", "1 tbsp chopped walnuts", "A pinch of cinnamon or chaat masala"],
+      steps:["Wash the apple and pear; cut each into quarters and remove the core.", "Slice the quarters into thin pieces, then into small cubes.", "Toss with lime juice right away so the fruit stays fresh.", "Chop the walnuts and sprinkle on top with cinnamon or chaat masala."]},
+    {id:"peanut-masala-chaat", name:"Peanut Masala Chaat", emoji:"🥜", cuisine:'indian', diet:'veg', difficulty:'easy', time:"10 min", serves:"2", filling:"high", kidChef:true, noFire:true,
+      meal:["snack"], foods:{peanut:40, onion:20, tomato:30, cucumber:20, lemon:5, cilantro:2, redchilipowder:0.1}, extras:["Chaat masala"],
+      note:"The classic roadside “masala peanuts”, made with ready-roasted peanuts and fresh chopped veggies.",
+      knifeJobs:["Dice the onion", "Dice the tomato", "Dice the cucumber"],
+      ingredients:["1 cup roasted peanuts (no shells)", "1/2 small onion", "1 small tomato", "1/4 cucumber", "1/2 lemon, juiced", "Coriander leaves", "Chaat masala and a pinch of chilli powder"],
+      steps:["Check nobody eating has a peanut allergy before you begin.", "Finely dice the onion, tomato and cucumber.", "Mix the peanuts and veggies in a bowl.", "Add lemon juice, chaat masala and a tiny pinch of chilli powder.", "Toss and serve straight away so the peanuts stay crunchy."]},
   ];
 
   const ranges = {};
@@ -3707,6 +3791,7 @@
   let recipeCuisine = 'all';
   let recipeDiet = 'all';
   let recipeDiff = 'all';
+  let recipeKidChef = false;
   let recipeFillOnly = false;
   let recipeFavOnly = false;
   let recipeQuery = '';
@@ -4201,6 +4286,7 @@
     });
 
     fillFilterBtn.setAttribute('aria-pressed', String(recipeFillOnly));
+    document.getElementById('kidChefBtn').setAttribute('aria-pressed', String(recipeKidChef));
     recipeFavFilterBtn.setAttribute('aria-pressed', String(recipeFavOnly));
   }
 
@@ -4215,6 +4301,7 @@
         + '<span class="badge '+(r.diet==='veg'?'veg':'nonveg')+'">'+(r.diet==='veg'?'🥦 Veg':'🍗 Non-veg')+'</span>'
         + '<span class="badge diff">'+diffBadgeText(r.difficulty)+'</span>'
         + (r.filling==='high' ? '<span class="badge fill">🔥 Extra filling</span>' : '')
+        + (r.kidChef ? '<span class="badge kidchef">🔪 Kid chef 10+</span><span class="badge nofire">🚫🔥 No fire</span>' : '')
       + '</div>'
       + '<div class="recipe-meta">⏱️ '+r.time+' · 🍽️ Serves '+r.serves+'</div>'
       + '<div class="recipe-meals">'+recipeMealText(r)+'</div>'
@@ -4224,6 +4311,7 @@
       + '<div class="recipe-actions"><button class="recipe-toggle" data-toggle-recipe="'+r.id+'">'+(isOpen?'▲ Hide recipe':'▼ Recipe & nutrients')+'</button>'
       + '<button class="plan-add-btn" type="button" data-plan-add="'+r.id+'">➕ Plan it</button></div>'
       + '<div class="recipe-body '+(isOpen?'open':'')+'">'
+        + (r.kidChef ? '<div class="kc-box"><b>🔪 Kid chef (ages 10+)</b><p>No stove or fire — just a knife and a board. '+(r.knifeJobs?'<b>Your knife jobs:</b> '+r.knifeJobs.join(' · ')+'.':'')+'</p><details><summary>Knife safety rules</summary><ul><li>Have an adult nearby the first few times.</li><li>Small, sharp knife on a board with a damp cloth underneath.</li><li>Bear-claw grip: curl your fingertips, knuckles guide the blade.</li><li>Cut slowly; flat side down on the board — cut round foods in half first.</li><li>Knife only travels away from your body. Never carry it while walking.</li><li>Wash the knife by hand, handle away from you. Never catch a falling knife.</li></ul></details></div>' : '')
         + '<h5>Ingredients</h5><ul>'+r.ingredients.map(i=>'<li>'+i+'</li>').join('')+'</ul>'
         + '<h5>Steps</h5><ol>'+r.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol>'
         + recipeNutTable(r)
@@ -4246,8 +4334,9 @@
       const mMeal = recipeMeal==='all' || (r.meal||[]).includes(recipeMeal);
       const mFill = !recipeFillOnly || r.filling==='high';
       const mFav = !recipeFavOnly || favRecipes.has(r.id);
+      const mKid = !recipeKidChef || r.kidChef;
       const mQuery = recipeMatchesQuery(r);
-      return mc && md && mf && mMeal && mFill && mFav && mQuery;
+      return mc && md && mf && mMeal && mFill && mFav && mKid && mQuery;
     });
   }
 
@@ -5679,6 +5768,10 @@
     return '<h3>'+titles[meal]+' for '+bWho(p)+'</h3><ul>'+pick.map(bRecipeLine).join('')+'</ul>'
       + '<div class="buddy-tip">🌈 Build the plate with one <b>energy</b> food (grain), one <b>builder</b> (protein), and colour from fruit or veg. Open <b>Planners → Meal Planner</b> to turn these into a week.</div>';
   }
+  function bAnswerKidChef(q,p){
+    const pool = RECIPES.filter(r=>r.kidChef);
+    return '<h3>🔪 No-fire kid chef recipes (10+)</h3><ul>'+pool.slice(0,6).map(bRecipeLine).join('')+'</ul><div class="buddy-tip">Open <b>Discover → Recipes</b> and tap <b>🔪 Kid Chef 10+</b> for all '+pool.length+', with knife jobs and safety rules.</div><div class="buddy-warning">Always have an adult nearby the first few times a child uses a knife.</div>';
+  }
   function bAnswerRecipe(r){
     return '<h3>'+(r.emoji||'🍽️')+' '+bEsc(r.name)+'</h3>'+bEsc(r.note||'')+'<br><span style="color:var(--muted)">⏱ '+bEsc(r.time||'')+' · serves '+bEsc(r.serves||'')+' · '+bEsc(r.difficulty||'')+'</span>'
       + (r.ingredients?'<br><br><b>You need:</b><ul>'+r.ingredients.slice(0,12).map(i=>'<li>'+bEsc(i)+'</li>').join('')+'</ul>':'')
@@ -5716,6 +5809,7 @@
     const recipes = bFindRecipes(question, [], 1);
     if(recipes.length && /(recipe|how (to|do i) make|ingredients|cook)/.test(q)) return bAnswerRecipe(recipes[0]);
     if(/(football|soccer|cricket|sport|practice|training|exercise|game day|marathon|swim)/.test(q)) return bAnswerSports(p);
+    if(/(no fire|fireless|no cook|without (fire|gas|stove)|knife|kid chef|chaat)/.test(q)) return bAnswerKidChef(q,p);
     const meal = /(breakfast|morning)/.test(q)?'breakfast':/(lunchbox|lunch box|tiffin|lunch)/.test(q)?'lunch':/(dinner|supper|tonight)/.test(q)?'dinner':/(snack|munch|hungry|evening)/.test(q)?'snack':null;
     if(meal) return bAnswerMeal(meal,q,p);
     if(foods.length) return bAnswerFood(foods[0],p);
@@ -6142,6 +6236,7 @@
     yogaChime(528,2.2,0.2); setTimeout(()=>yogaChime(660,2.2,0.15),500); setTimeout(()=>yogaChime(792,2.6,0.12),1000);
     yogaSay('Wonderful work. Namaste. Remember to sip some water.');
     let n = 0; try{ n = parseInt(localStorage.getItem('hn_yoga_sessions')||'0',10)+1; localStorage.setItem('hn_yoga_sessions',String(n)); }catch(e){}
+    try{ happyAdd('move', yogaSession().mins||0); }catch(e){}
     const root = yEl('yogaPlayer');
     root.innerHTML = '<div class="yp-done"><div class="yp-emoji big">🎉</div><h3>Session complete!</h3><p>'+bEsc(yogaSession().name)+' done — you’ve finished <b>'+n+'</b> yoga session'+(n===1?'':'s')+' on this device.</p>'
       +'<div class="buddy-tip">🥛 <b>Refuel:</b> sip water, and if you’re hungry try banana + milk, a handful of nuts, or curd with fruit.</div>'
@@ -6263,6 +6358,7 @@
       clearInterval(brain.timer); brain.running=false; brain.left=0; brainRenderTimer();
       try{ yogaChime(528,1.8,0.2); setTimeout(()=>yogaChime(660,1.8,0.15),400); }catch(e){}
       const msg = document.getElementById('brainMsg'); if(msg){ msg.hidden=false; }
+      try{ happyAdd('sprints',1); }catch(e){}
       return;
     }
     brainRenderTimer();
@@ -6299,6 +6395,81 @@
     brainSetMins(20);
   }
 
+  /* ================= Happy Day: 5 small habits, a streak, and auto-credit from Yoga & Brain Boost ================= */
+  const HAPPY_KEY = 'hn_happy_v1';
+  const HAPPY_COLORS = [
+    {k:'red', e:'🍎', n:'Red', ex:'tomato, apple, pomegranate'},
+    {k:'orange', e:'🥕', n:'Orange & yellow', ex:'carrot, mango, banana'},
+    {k:'green', e:'🥬', n:'Green', ex:'spinach, peas, cucumber'},
+    {k:'purple', e:'🫐', n:'Purple & blue', ex:'berries, brinjal, jamun'},
+    {k:'white', e:'🍚', n:'White & brown', ex:'rice, oats, dal, nuts'},
+  ];
+  let happyData = {age:10, days:{}};
+  try{ const raw = localStorage.getItem(HAPPY_KEY); if(raw){ const o = JSON.parse(raw); if(o && typeof o==='object'){ happyData = {age:parseInt(o.age,10)||10, days:o.days||{}}; } } }catch(e){}
+  function happySave(){ try{ localStorage.setItem(HAPPY_KEY, JSON.stringify(happyData)); }catch(e){} }
+  function happyKey(d){ d = d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function happyDay(key){ key = key||happyKey(); if(!happyData.days[key]) happyData.days[key] = {water:0, colors:[], sleep:0, move:0, sprints:0}; return happyData.days[key]; }
+  function happyGoals(){
+    const a = happyData.age;
+    const sl = a<=5?10:a<=12?9:8;
+    return {water: a<=8?5:a<=13?7:8, colors:4, sleep:sl, move:60, sprints:1};
+  }
+  function happyDone(day){
+    const g = happyGoals(); day = day||{};
+    return {water:(day.water||0)>=g.water, colors:(day.colors||[]).length>=g.colors, sleep:(day.sleep||0)>=g.sleep, move:(day.move||0)>=g.move, sprints:(day.sprints||0)>=g.sprints};
+  }
+  const happyCount = (day)=>Object.values(happyDone(day)).filter(Boolean).length;
+  function happyStreak(){
+    let n = 0; const d = new Date();
+    if(happyCount(happyData.days[happyKey(d)])<3) d.setDate(d.getDate()-1);   // today still in progress
+    for(let i=0;i<400;i++){ if(happyCount(happyData.days[happyKey(d)])>=3){ n++; d.setDate(d.getDate()-1); } else break; }
+    return n;
+  }
+  function happyBest(){
+    const keys = Object.keys(happyData.days).sort(); let best=0, run=0, prev=null;
+    keys.forEach(k=>{ if(happyCount(happyData.days[k])>=3){ const t = new Date(k+'T00:00:00').getTime(); run = (prev!==null && Math.round((t-prev)/86400000)===1) ? run+1 : 1; prev = t; best = Math.max(best,run); } else { prev = null; run = 0; } });
+    return best;
+  }
+  // called from other features
+  function happyAdd(field, amount){
+    try{ const d = happyDay(); d[field] = Math.round(((d[field]||0)+amount)*10)/10; happySave(); if(mainTab==='planners' && plannersSub==='happy') renderHappy(); }catch(e){}
+  }
+  function happyTile(emoji, title, goalTxt, done, bodyHtml){
+    return '<div class="hd-tile'+(done?' done':'')+'"><div class="hd-t"><span class="hd-e">'+emoji+'</span><div><b>'+title+'</b><small>'+goalTxt+'</small></div><span class="hd-tick">'+(done?'✅':'')+'</span></div>'+bodyHtml+'</div>';
+  }
+  function renderHappy(){
+    const root = document.getElementById('happyBody'); if(!root) return;
+    const day = happyDay(), g = happyGoals(), done = happyDone(day), cnt = happyCount(day), streak = happyStreak();
+    const msg = cnt>=5 ? '🌟 Perfect Happy Day! Every habit done.' : cnt>=4 ? '🎉 Amazing — one more and it’s perfect!' : cnt>=3 ? '😄 Happy Day achieved! Your streak grows today.' : cnt>=1 ? '💪 Good start — keep going, small steps count.' : '☀️ Fresh day! Tap anything you’ve already done.';
+    const glasses = Array.from({length:g.water},(_,i)=>'<span class="hd-glass'+(i<(day.water||0)?' on':'')+'">💧</span>').join('');
+    const week = []; const t = new Date();
+    for(let i=6;i>=0;i--){ const d = new Date(t); d.setDate(t.getDate()-i); const c = happyCount(happyData.days[happyKey(d)]); week.push({l:['S','M','T','W','T','F','S'][d.getDay()], c, today:i===0}); }
+    root.innerHTML =
+      '<div class="hd-hero"><div class="hd-ring" style="--p:'+(cnt/5*100)+'"><b>'+cnt+'</b><small>of 5</small></div>'
+      +'<div class="hd-hero-t"><h3>'+msg+'</h3><div class="hd-streak">🔥 <b>'+streak+'</b>-day streak · best '+happyBest()+'</div><small>A Happy Day = 3 or more habits done.</small></div></div>'
+      +'<label class="hd-age">Age <select id="hdAge" class="search-input">'+Array.from({length:14},(_,i)=>i+5).map(a=>'<option value="'+a+'"'+(a===happyData.age?' selected':'')+'>'+a+'</option>').join('')+'</select><small>(sets sensible goals)</small></label>'
+      +'<div class="hd-grid">'
+      + happyTile('💧','Water','about '+g.water+' glasses (more if hot or sporty)',done.water,'<div class="hd-glasses">'+glasses+'</div><div class="hd-btns"><button type="button" class="hd-b" data-h="water" data-d="-1" aria-label="Remove a glass">−</button><b class="hd-v">'+(day.water||0)+' glasses</b><button type="button" class="hd-b plus" data-h="water" data-d="1" aria-label="Add a glass">+ glass</button></div>')
+      + happyTile('🌈','Rainbow plate','eat '+g.colors+'+ colours today',done.colors,'<div class="hd-colors">'+HAPPY_COLORS.map(c=>'<button type="button" class="hd-color'+((day.colors||[]).includes(c.k)?' on':'')+'" data-hc="'+c.k+'" title="'+c.ex+'" aria-pressed="'+((day.colors||[]).includes(c.k))+'"><span>'+c.e+'</span>'+c.n+'</button>').join('')+'</div>')
+      + happyTile('😴','Sleep last night','goal '+g.sleep+'+ hours',done.sleep,'<div class="hd-btns"><button type="button" class="hd-b" data-h="sleep" data-d="-0.5" aria-label="Less sleep">−</button><b class="hd-v">'+(day.sleep||0)+' h</b><button type="button" class="hd-b plus" data-h="sleep" data-d="0.5" aria-label="More sleep">+ ½ h</button></div>')
+      + happyTile('🏃','Move & stretch','goal '+g.move+' minutes (yoga counts!)',done.move,'<div class="hd-bar"><i style="width:'+Math.min(100,(day.move||0)/g.move*100)+'%"></i></div><div class="hd-btns"><b class="hd-v">'+(day.move||0)+' min</b><button type="button" class="hd-b plus" data-h="move" data-d="10">+10</button><button type="button" class="hd-b plus" data-h="move" data-d="30">+30</button><button type="button" class="hd-b" data-h="move" data-d="reset">reset</button></div><button type="button" class="hd-link" data-go="yoga">🧘 Do a yoga session</button>')
+      + happyTile('🧠','Focus sprint','do '+g.sprints+'+ sprint in Brain Boost',done.sprints,'<div class="hd-btns"><b class="hd-v">'+(day.sprints||0)+' done</b><button type="button" class="hd-b plus" data-h="sprints" data-d="1">+1</button><button type="button" class="hd-b" data-h="sprints" data-d="reset">reset</button></div><button type="button" class="hd-link" data-go="brain">🧠 Start a focus sprint</button>')
+      +'</div>'
+      +'<h3 class="bn-h">📅 This week</h3><div class="hd-week">'+week.map(w=>'<div class="hd-day'+(w.today?' today':'')+'"><div class="hd-col"><i style="height:'+(w.c/5*100)+'%" class="'+(w.c>=3?'ok':'')+'"></i></div><span>'+w.l+'</span><small>'+w.c+'</small></div>').join('')+'</div>'
+      +'<p class="yg-note">Colour guide — tap the 🌈 chips for ideas: red (tomato, apple), orange/yellow (carrot, mango), green (spinach, peas), purple/blue (berries, brinjal), white/brown (rice, oats, dal, nuts). Everything stays on this device. Goals are friendly guides, not rules — and no habit is ever “failed”, only “not yet”.</p>';
+    root.querySelectorAll('[data-h]').forEach(b=>b.addEventListener('click',()=>{
+      const f = b.getAttribute('data-h'), dv = b.getAttribute('data-d'), d = happyDay();
+      if(dv==='reset') d[f] = 0; else d[f] = Math.max(0, Math.round(((d[f]||0)+parseFloat(dv))*10)/10);
+      if(f==='sleep') d.sleep = Math.min(14,d.sleep); if(f==='water') d.water = Math.min(20,d.water);
+      happySave(); renderHappy();
+    }));
+    root.querySelectorAll('[data-hc]').forEach(b=>b.addEventListener('click',()=>{
+      const d = happyDay(), k = b.getAttribute('data-hc'), i = d.colors.indexOf(k); if(i>=0) d.colors.splice(i,1); else d.colors.push(k); happySave(); renderHappy();
+    }));
+    root.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>setPlannersSub(b.getAttribute('data-go'))));
+    document.getElementById('hdAge').addEventListener('change',e=>{ happyData.age = parseInt(e.target.value,10)||10; happySave(); renderHappy(); });
+  }
+
   function setPlannersSub(sub){
     plannersSub = sub;
     if(mainTab==='planners') setHash('#/planners/'+sub);
@@ -6314,6 +6485,7 @@
     document.getElementById('buddyTab').hidden = sub!=='buddy';
     document.getElementById('yogaTab').hidden = sub!=='yoga';
     document.getElementById('brainTab').hidden = sub!=='brain';
+    document.getElementById('happyTab').hidden = sub!=='happy';
     if(sub!=='yoga') yogaStopAll();
     if(sub!=='brain') brainStopAll();
     if(sub==='today') renderToday();
@@ -6327,6 +6499,7 @@
     if(sub==='buddy') renderBuddy();
     if(sub==='yoga') renderYoga();
     if(sub==='brain') renderBrain();
+    if(sub==='happy') renderHappy();
   }
 
   /* ================= Renderer: RDA sidebar (always visible) ================= */
@@ -6402,6 +6575,8 @@
     {id:'speedSort15', emoji:'⚡', name:'Speedy Sorter', desc:'Score 15+ in one Speed Sort round', target:15, getCurrent:()=>speedSortState.best},
     {id:'tfStreak5', emoji:'🎯', name:'Fact Checker', desc:'Get 5 True or False answers right in a row', target:5, getCurrent:()=>tfState.best},
     {id:'m3Level3', emoji:'🍓', name:'Food Crusher', desc:'Complete level 3 of Food Crush', target:3, getCurrent:()=>match3State.bestLevel},
+    {id:'happy3', emoji:'🔥', name:'Happy Streak', desc:'Keep a 3-day Happy Day streak', target:3, getCurrent:()=>Math.max(happyStreak(), happyBest())},
+    {id:'happy7', emoji:'🌟', name:'Happy Week', desc:'Keep a 7-day Happy Day streak', target:7, getCurrent:()=>Math.max(happyStreak(), happyBest())},
     {id:'m3Chain3', emoji:'⛓️', name:'Chain Reaction', desc:'Make a 3-chain cascade in Food Crush', target:3, getCurrent:()=>match3State.bestChain},
   ];
 
@@ -6625,7 +6800,7 @@
 
   function resetRecipeFilters(){
     recipeCuisine = 'all'; recipeDiet = 'all'; recipeDiff = 'all'; recipeMeal = 'all';
-    recipeFillOnly = false; recipeFavOnly = false; recipeQuery = '';
+    recipeFillOnly = false; recipeFavOnly = false; recipeKidChef = false; recipeQuery = '';
     const si = document.getElementById('recipeSearch'); if(si) si.value = '';
   }
   function goToFood(id){
@@ -7137,6 +7312,11 @@
     showFavsOnly = !showFavsOnly;
     favFilterBtn.setAttribute('aria-pressed', String(showFavsOnly));
     renderPicker();
+  });
+
+  document.getElementById('kidChefBtn').addEventListener('click', ()=>{
+    recipeKidChef = !recipeKidChef;
+    renderRecipes();
   });
 
   fillFilterBtn.addEventListener('click', ()=>{
