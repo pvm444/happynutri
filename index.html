@@ -1561,12 +1561,12 @@
 
 
 <div id="nutriFab" hidden>
-  <div id="nutriBubble" role="dialog" aria-label="Tip of the day" hidden>
-    <div class="nt-head"><span class="nt-kicker">💡 Tip of the day</span><button class="nt-x" id="nutriClose" type="button" aria-label="Close tip">✕</button></div>
+  <div id="nutriBubble" role="dialog" aria-label="Nutri tip" hidden>
+    <div class="nt-head"><span class="nt-kicker">💡 Nutri tip</span><button class="nt-x" id="nutriClose" type="button" aria-label="Close tip">✕</button></div>
     <p class="nt-text" id="nutriText"></p>
-    <p class="nt-foot">A new tip comes every day.</p>
+    <p class="nt-foot">Tap Nutri again for another tip! 🍎</p>
   </div>
-  <button id="nutriBtn" type="button" aria-label="Nutri the apple: tap for today's tip" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hnMark"/></svg><span class="nutri-dot" id="nutriDot" aria-hidden="true">1</span></button>
+  <button id="nutriBtn" type="button" aria-label="Nutri the apple: tap for a tip" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hnMark"/></svg><span class="nutri-dot" id="nutriDot" aria-hidden="true">1</span></button>
 </div>
 
 <header class="topbar" id="topbar" hidden>
@@ -7998,14 +7998,22 @@
   function nutriTodayTip(){ return NUTRI_TIPS[getDayOfYear(new Date()) % NUTRI_TIPS.length]; }
   function nutriSeen(){ try{ return localStorage.getItem('hn_tip_seen')===nutriTodayKey(); }catch(e){ return false; } }
   function nutriSyncDot(){ document.getElementById('nutriDot').hidden = nutriSeen(); }
+  let nutriDeck = [], nutriFirst = true;
+  function nutriNextTip(){
+    if(nutriFirst){ nutriFirst = false; const t = getDayOfYear(new Date()) % NUTRI_TIPS.length; nutriDeck = NUTRI_TIPS.map((_,i)=>i).filter(i=>i!==t).sort(()=>Math.random()-.5); return NUTRI_TIPS[t]; }
+    if(!nutriDeck.length) nutriDeck = NUTRI_TIPS.map((_,i)=>i).sort(()=>Math.random()-.5);
+    return NUTRI_TIPS[nutriDeck.pop()];
+  }
   function nutriOpen(){
-    document.getElementById('nutriText').textContent = nutriTodayTip();
+    const tx = document.getElementById('nutriText');
+    tx.textContent = nutriNextTip();
+    nutriBubble.style.animation='none'; void nutriBubble.offsetWidth; nutriBubble.style.animation='';
     nutriBubble.hidden = false; nutriBtn.setAttribute('aria-expanded','true');
     try{ localStorage.setItem('hn_tip_seen', nutriTodayKey()); }catch(e){}
     nutriSyncDot();
   }
   function nutriClose(){ nutriBubble.hidden = true; nutriBtn.setAttribute('aria-expanded','false'); }
-  nutriBtn.addEventListener('click', ()=>{ nutriBubble.hidden ? nutriOpen() : nutriClose(); });
+  nutriBtn.addEventListener('click', nutriOpen);
   document.getElementById('nutriClose').addEventListener('click', nutriClose);
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') nutriClose(); });
   document.addEventListener('click', e=>{ if(!nutriBubble.hidden && !nutriFab.contains(e.target)) nutriClose(); });
