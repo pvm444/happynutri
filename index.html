@@ -44,8 +44,8 @@
   html,body{margin:0;padding:0;}
   body{
     background:
-      radial-gradient(circle at 100% 0%, #FF5A00 0, #FF8A3D 10%, rgba(255,190,150,.55) 24%, transparent 38%),
-      radial-gradient(circle at 0% 100%, #FF5A00 0, #FF8A3D 8%, rgba(255,190,150,.5) 20%, transparent 32%),
+      radial-gradient(circle at 100% 0%, #FF5A00 0, #FF8A3D 10%, rgba(255,190,150,.55) 20%, transparent 31%),
+      radial-gradient(circle at 0% 100%, #FF5A00 0, #FF8A3D 8%, rgba(255,190,150,.5) 16%, transparent 26%),
       linear-gradient(160deg,#A9DBF5 0%,#89CFF0 55%,#6FC0EA 100%) fixed;
     background-color:var(--bg);
     color:var(--ink);
@@ -473,6 +473,78 @@
   #nutriBubble .nt-foot{margin:8px 0 0;font-size:12px;color:var(--muted);}
   @media (max-width:760px){ #nutriFab{bottom:calc(86px + env(safe-area-inset-bottom));right:10px;} #nutriBtn{width:64px;height:64px;} }
   @media (prefers-reduced-motion: reduce){ #nutriBtn,#nutriBubble,#nutriBtn .nutri-dot{animation:none;} }
+
+  /* ===== UX pass ===== */
+  /* 1 Nutri: smaller, dims while scrolling, hides while typing */
+  #nutriBtn{width:64px;height:64px;transition:opacity .25s ease,transform .25s ease;}
+  #nutriFab.dim #nutriBtn{opacity:.3;}
+  #nutriFab.typing{opacity:0;pointer-events:none;}
+  #nutriBubble .nt-actions{display:flex;gap:8px;margin-top:10px;}
+  #nutriBubble .nt-btn{border:none;border-radius:999px;padding:9px 16px;min-height:40px;font-weight:800;font-size:14px;cursor:pointer;background:#FF6600;color:#fff;}
+  #nutriBubble .nt-btn.ghost{background:#F1F5F8;color:var(--ink);}
+  @media (max-width:760px){ #nutriBtn{width:52px;height:52px;} #nutriBtn .nutri-dot{width:20px;height:20px;font-size:12px;} }
+  /* 2 stars pill in top bar (phones) */
+  .topbar-in{position:relative;}
+  .topbar-stars{display:none;}
+  @media (max-width:760px){ .topbar-stars{display:flex;align-items:center;gap:4px;position:absolute;right:12px;top:50%;transform:translateY(-50%);background:#FFF1DC;border:2px solid #FFD29A;border-radius:999px;padding:6px 12px;min-height:40px;font-weight:900;font-size:14px;color:var(--ink);cursor:pointer;} }
+  /* 4 planners picker (phones) */
+  .pl-picker{display:none;margin:4px 0 16px;}
+  .pl-pick-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:3px solid var(--coral);border-radius:18px;padding:12px 16px;min-height:52px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:17px;color:var(--ink);cursor:pointer;}
+  .pl-pick-btn small{font-size:13px;color:var(--purple);font-weight:700;}
+  .pl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+  .pl-grid[hidden]{display:none;}
+  .pl-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px 4px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer;text-align:center;line-height:1.15;}
+  .pl-card .e{font-size:26px;line-height:1;}
+  .pl-card.active{border-color:var(--coral);background:#FFF1E6;}
+  @media (max-width:640px){ .pl-picker{display:block;} #plannersSubnav{display:none !important;} }
+  /* 5 form inputs: stop flex-basis stretching them tall */
+  .tk-form .search-input,.growth-label .search-input,.buddy-profile-grid .search-input{flex:none;min-height:48px;}
+  .tk-sex input[type=radio]{width:20px;height:20px;}
+  /* 6 Explore: slim level bar */
+  .dex-card.slim .dex-count,.dex-card.slim .dex-mission{display:none;}
+  .dex-card.slim{padding-bottom:10px;}
+  .dex-toggle{margin-left:auto;border:none;background:#F1F5F8;border-radius:999px;min-height:40px;padding:6px 12px;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap;}
+  .dex-top{flex-wrap:wrap;}
+  /* 7 profile modal */
+  #profileModal{position:fixed;inset:0;z-index:150;background:rgba(38,38,38,.55);display:grid;place-items:center;padding:16px;}
+  #profileModal[hidden]{display:none;}
+  .pf-card{background:#fff;border-radius:26px;padding:22px 20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(38,38,38,.35);text-align:center;}
+  .pf-mark{width:72px;height:72px;margin:-6px auto 4px;display:block;}
+  .pf-card h2{margin:0 0 4px;font-size:22px;font-weight:900;}
+  .pf-card p{margin:0 0 12px;color:var(--muted);font-size:14.5px;}
+  .pf-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+  .pf-opt{border:3px solid var(--line);background:#fff;border-radius:16px;padding:12px 8px;min-height:64px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;cursor:pointer;color:var(--ink);}
+  .pf-opt[aria-pressed=true]{border-color:var(--coral);background:#FFF1E6;}
+  .pf-age{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px;font-weight:800;}
+  .pf-age b{font-size:34px;min-width:56px;color:#C94A00;}
+  .pf-step{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:#fff;font-size:24px;font-weight:900;cursor:pointer;}
+  .pf-go{width:100%;min-height:50px;border:none;border-radius:999px;background:#FF6600;color:#fff;font-weight:900;font-size:17px;cursor:pointer;}
+  .pf-skip{margin-top:8px;background:none;border:none;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer;min-height:44px;text-decoration:underline;}
+  .home-prof{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:800;font-size:13.5px;color:var(--ink);cursor:pointer;}
+  /* 8 landing benefits */
+  .landing-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 auto 26px;max-width:760px;}
+  .landing-benefits .landing-info-card{padding:18px;}
+  @media (max-width:640px){ .landing-benefits{grid-template-columns:1fr;gap:10px;} .landing-benefits .landing-info-card{display:flex;gap:12px;align-items:center;padding:14px;} .landing-benefits .li-emoji{font-size:30px;flex:none;} .landing-benefits h3{margin:0 0 2px;font-size:16px;} .landing-benefits p{margin:0;font-size:14px;} }
+  /* 9 contrast over the orange glow */
+  .more-filters summary{background:#fff;border-radius:999px;padding:8px 14px;display:inline-block;box-shadow:0 2px 8px rgba(38,38,38,.12);}
+  /* 10 tap targets + minimum text size */
+  .about-link{padding:12px 8px;min-height:44px;}
+  .cook-chip,.dm-hint,.recipe-toggle,#modeNormalBtn,#modeChallengeBtn{min-height:44px;}
+  .food-link{min-height:40px;}
+  @media (max-width:760px){
+    .maintab .mt-l,.mt-l{font-size:12px !important;}
+    .dex-types span,.dex-xp small,.fod-text small,.badge,.chip,.landing-path-note,.shell-label,.ht-text small{font-size:12px !important;}
+    small{font-size:max(12px,.8em);}
+  }
+
+  /* UX pass: final size floors */
+  #nutriBubble .nt-x{width:40px;height:40px;font-size:16px;}
+  #nutriBubble .nt-btn{min-height:44px;}
+  #modeNormalBtn,#modeChallengeBtn{min-height:44px !important;}
+  @media (max-width:760px){
+    small,.wl-name,.wheel-leg span,.tn-title span,.filter-label,.fname,.sp-pct,.sp-kind,.ks-b,.pod-label,.pod-value,.dex-lvl-text small{font-size:12px !important;}
+    .fname{line-height:1.15;}
+  }
   /* ===== About Satvik ===== */
   #aboutScreen{position:fixed;inset:0;z-index:140;overflow-y:auto;-webkit-overflow-scrolling:touch;background:
     radial-gradient(520px 380px at 100% 0%,#FF5A00 0%,rgba(255,170,120,.55) 38%,transparent 72%),
@@ -769,7 +841,7 @@
   .wheel-leg .wl-pct{min-width:40px;text-align:right;font-family:'Fredoka',sans-serif;font-weight:700;}
   /* ---------- Simplified food detail ---------- */
   .wheel-kcal{font-family:'Fredoka',sans-serif;font-weight:700;font-size:26px;fill:var(--ink);}
-  .wheel-kcal-l{font-size:8px;font-weight:700;fill:var(--muted);}
+  .wheel-kcal-l{font-size:9px;font-weight:700;fill:var(--muted);}
   .detail-head{margin-top:2px;}
   .detail-emoji-big{font-size:38px;}
   .detail-name{font-size:24px;}
@@ -1110,7 +1182,7 @@
   .ring-track{fill:none;stroke:var(--line);stroke-width:9;}
   .ring-fill{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1);}
   .ring-pct{font-family:'Fredoka',sans-serif;font-weight:700;font-size:16px;fill:var(--ink);}
-  .ring-sub{font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:7.5px;fill:var(--muted);}
+  .ring-sub{font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:8.5px;fill:var(--muted);}
   .pod-label{font-size:11.5px;font-weight:800;margin-top:4px;}
   .pod-value{font-size:11px;color:var(--muted);font-weight:700;}
 
@@ -1435,27 +1507,10 @@
     <h1 class="landing-h1">Food facts, <span>no cap.</span></h1>
     <p class="landing-sub">Scroll 200+ foods, plan your week’s meals, win games, and ask Buddy your food questions. It’s all in one app, and most of it works offline.</p>
 
-    <div class="landing-diagram">
-      <div class="explorer-shell">
-        <div class="shell-label">The App</div>
-        <div class="shell-title">🥗 HappyNutri Explorer</div>
-        <p class="shell-desc">200+ foods with full nutrient breakdowns, 80+ recipes with nutrients per serving, a weekly meal planner with a shopping list, a growth tracker, daily-needs targets by age and sex, meal planners, and five food-themed games — all in one offline-friendly page.</p>
-        <div class="feature-row">
-          <span class="feature-pill">🔎 Explore foods</span>
-          <span class="feature-pill">🍽️ Recipes</span>
-          <span class="feature-pill">📋 Planners</span>
-          <span class="feature-pill">🎮 Games</span>
-          <span class="feature-pill">⭐ Badges</span>
-        </div>
-        <div class="buddy-arrow"></div>
-        <div class="buddy-card">
-          <div class="buddy-emoji">🤖</div>
-          <div class="buddy-text">
-            <b>HappyNutri Buddy</b>
-            <span>An AI food coach that knows every food and recipe here — smart when online, still helpful offline. Found under Planners.</span>
-          </div>
-        </div>
-      </div>
+    <div class="landing-benefits">
+      <div class="landing-info-card"><span class="li-emoji">🔎</span><div><h3>Learn foods</h3><p>200+ foods with fun power stats and what each one does for you.</p></div></div>
+      <div class="landing-info-card"><span class="li-emoji">🎮</span><div><h3>Play &amp; feel good</h3><p>Games, yoga and focus boosts that are actually fun.</p></div></div>
+      <div class="landing-info-card"><span class="li-emoji">🍳</span><div><h3>Cook &amp; plan</h3><p>Recipes, weekly meals and what your kids need today.</p></div></div>
     </div>
 
     <div class="landing-cta-row">
@@ -1463,25 +1518,7 @@
       <button class="landing-btn landing-btn-secondary" id="landingOpenBuddyBtn" type="button">Ask Buddy →</button>
     </div>
     <p class="landing-path-note"><button class="about-link" id="landingAboutBtn" type="button">👋 Meet Satvik, the kid who made this</button></p>
-    <p class="landing-path-note">Buddy is also reachable inside the app anytime: <code>Planners → HappyNutri Buddy</code></p>
-
-    <div class="landing-grid">
-      <div class="landing-info-card">
-        <span class="li-emoji">🔎</span>
-        <h3>Explorer is the destination</h3>
-        <p>It's the full nutrition reference — foods, recipes, a growth tracker, and games — built for browsing and learning.</p>
-      </div>
-      <div class="landing-info-card">
-        <span class="li-emoji">🤖</span>
-        <h3>Buddy is a feature inside it</h3>
-        <p>Not a separate app — a chat-style shortcut for quick questions, built right into this same page, in the Planners tab.</p>
-      </div>
-      <div class="landing-info-card">
-        <span class="li-emoji">📡</span>
-        <h3>Both work fully offline</h3>
-        <p>No accounts needed. Buddy’s on-device brain answers from the app’s own food data even offline, and an optional smart mode (Claude) handles open-ended questions.</p>
-      </div>
-    </div>
+    
 
     <p class="landing-footer-note">HappyNutri provides general nutrition information, not medical advice.</p>
   </div>
@@ -1560,11 +1597,25 @@
 </section>
 
 
+<div id="profileModal" role="dialog" aria-modal="true" aria-labelledby="pfTitle" hidden>
+  <div class="pf-card">
+    <svg class="pf-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#hnMark"/></svg>
+    <h2 id="pfTitle">Who’s here? 👋</h2>
+    <p>Tell Nutri once, and the whole app fits you. It stays on this device.</p>
+    <div class="pf-row"><button class="pf-opt" type="button" data-pf-role="kid" aria-pressed="true">🧒 Kid</button><button class="pf-opt" type="button" data-pf-role="parent" aria-pressed="false">👪 Parent</button></div>
+    <p id="pfAgeLabel" style="margin-bottom:4px;">How old are you?</p>
+    <div class="pf-age"><button class="pf-step" type="button" id="pfMinus" aria-label="Younger">−</button><b id="pfAge">10</b><button class="pf-step" type="button" id="pfPlus" aria-label="Older">+</button></div>
+    <div class="pf-row"><button class="pf-opt" type="button" data-pf-sex="girl" aria-pressed="true">👧 Girl</button><button class="pf-opt" type="button" data-pf-sex="boy" aria-pressed="false">👦 Boy</button></div>
+    <button class="pf-go" id="pfGo" type="button">Let’s go →</button>
+    <button class="pf-skip" id="pfSkip" type="button">Skip for now</button>
+  </div>
+</div>
 <div id="nutriFab" hidden>
   <div id="nutriBubble" role="dialog" aria-label="Nutri tip" hidden>
     <div class="nt-head"><span class="nt-kicker">💡 Nutri tip</span><button class="nt-x" id="nutriClose" type="button" aria-label="Close tip">✕</button></div>
     <p class="nt-text" id="nutriText"></p>
-    <p class="nt-foot">Tap Nutri again for another tip! 🍎</p>
+    <p class="nt-foot" id="nutriFoot">Tap Nutri again for another tip! 🍎</p>
+    <div class="nt-actions" id="nutriActions" hidden></div>
   </div>
   <button id="nutriBtn" type="button" aria-label="Nutri the apple: tap for a tip" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hnMark"/></svg><span class="nutri-dot" id="nutriDot" aria-hidden="true">1</span></button>
 </div>
@@ -1580,6 +1631,7 @@
     <button class="maintab" data-tab="planners" type="button" style="--tab-c:var(--sky)"><span class="mt-e">🗓️</span><span class="mt-l">Plan</span></button>
     <button class="maintab mt-desk" data-tab="collect" type="button" style="--tab-c:var(--pink)"><span class="mt-e">⭐</span><span class="mt-l">Collect</span></button>
   </nav>
+  <button class="topbar-stars" id="topbarStars" type="button" aria-label="My badges">⭐ <span id="topbarStarN">0</span></button>
   </div>
 </header>
 <div class="wrap" id="mainAppWrap" hidden>
@@ -1824,6 +1876,10 @@
   </section>
 
   <section id="plannersTab" hidden>
+    <div class="pl-picker" id="plPicker">
+      <button class="pl-pick-btn" id="plPickBtn" type="button" aria-expanded="false" aria-controls="plGrid"><span id="plPickLabel">👪 Today</span><small id="plPickHint">All planners ▾</small></button>
+      <div class="pl-grid" id="plGrid" hidden></div>
+    </div>
     <nav class="discover-subnav" id="plannersSubnav">
       <button class="subtab active" data-psub="today" type="button" style="--sub-c:var(--coral)">👪 Today</button>
       <button class="subtab" data-psub="happy" type="button" style="--sub-c:var(--mango)">🌟 Happy Day</button>
@@ -3853,6 +3909,7 @@
     else if(!isNew) dex.justFound = null;
   }
 
+  let dexOpen = false;
   function renderDexCard(){
     const el = document.getElementById('discoveryLine');
     if(!el) return;
@@ -3862,11 +3919,12 @@
     const types = [['fruit','🍎'],['vegetable','🥦'],['pantry','🌾'],['protein','🍗'],['spice','🧂']];
     const hints = ITEMS.filter(f=>m.qual(f) && !dex.today.ids.includes(f.id) && (f.type==='fruit'||f.type==='vegetable'||f.type==='protein'))
       .sort((a,b)=>(viewedItems.has(a.id)-viewedItems.has(b.id)) || (dvPct(b,m.k)-dvPct(a,m.k))).slice(0,3);
-    el.innerHTML = '<div class="dex-card" id="dexCard">'
+    el.innerHTML = '<div class="dex-card'+(dexOpen?'':' slim')+'" id="dexCard">'
       + '<div class="dex-top"><span class="dex-lvl" title="Level '+(L.i+1)+'">'+L.cur.emoji+'</span>'
         + '<div class="dex-lvl-text"><small>Level '+(L.i+1)+'</small><b>'+L.cur.name+'</b></div>'
         + '<div class="dex-xp"><span class="dex-xp-track"><span class="dex-xp-fill" style="width:'+pct.toFixed(0)+'%"></span></span>'
-        + '<small>'+xp+' XP'+(L.next?' · '+(L.next.xp-xp)+' to '+L.next.emoji+' '+L.next.name:' · max level!')+'</small></div></div>'
+        + '<small>'+xp+' XP'+(L.next?' · '+(L.next.xp-xp)+' to '+L.next.emoji+' '+L.next.name:' · max level!')+'</small></div>'
+        + '<button class="dex-toggle" type="button" data-dex-toggle aria-expanded="'+dexOpen+'">🎯 '+m.got+'/3 '+(dexOpen?'▲':'▾')+'</button></div>'
       + '<div class="dex-count">📘 <b>Food Dex</b> '+viewedItems.size+' / '+ITEMS.length+' found'
         + '<span class="dex-types">'+types.map(([t,e])=>{ const all = ITEMS.filter(i=>i.type===t); return '<span>'+e+' '+all.filter(i=>viewedItems.has(i.id)).length+'/'+all.length+'</span>'; }).join('')+'</span></div>'
       + '<div class="dex-mission'+(m.complete?' done':'')+'"><div class="dm-head"><span>🎯 Today’s mission</span><span class="dm-dots">'
@@ -3877,6 +3935,8 @@
       + '</div></div>';
   }
   document.addEventListener('click', e=>{
+    const tg = e.target.closest ? e.target.closest('[data-dex-toggle]') : null;
+    if(tg){ dexOpen = !dexOpen; renderDexCard(); return; }
     const b = e.target.closest ? e.target.closest('[data-dex-open]') : null;
     if(b) onPick(b.getAttribute('data-dex-open'));
   });
@@ -4502,6 +4562,7 @@
     });
   }
 
+  let recipeLimit = 12, recipeSig = '';
   function renderRecipes(){
     renderRecipeFilters();
     const dayIdx = getDayOfYear(new Date()) % RECIPES.length;
@@ -4519,11 +4580,20 @@
       + '</div>';
 
     const list = filteredRecipes();
-    document.getElementById('recipeCount').textContent = 'Showing '+list.length+' of '+RECIPES.length+' recipes';
+    const sig = [recipeCuisine,recipeDiet,recipeDiff,recipeMeal,recipeFillOnly,recipeFavOnly,recipeKidChef,recipeQuery].join('|');
+    if(sig!==recipeSig){ recipeSig = sig; recipeLimit = 12; }
+    let openMax = -1; list.forEach((r,i)=>{ if(openRecipes.has(r.id)) openMax = i; });
+    if(openMax >= recipeLimit) recipeLimit = openMax + 1;
+    const shown = list.slice(0, recipeLimit);
+    document.getElementById('recipeCount').textContent = 'Showing '+shown.length+' of '+list.length+(list.length===RECIPES.length?'':' matching')+' recipes';
     if(list.length===0){
       recipeGridEl.innerHTML = '<div class="compare-empty">No recipes match these filters yet.</div>';
     } else {
-      recipeGridEl.innerHTML = '<div class="recipe-grid">'+list.map(recipeCard).join('')+'</div>';
+      const left = list.length - shown.length;
+      recipeGridEl.innerHTML = '<div class="recipe-grid">'+shown.map(recipeCard).join('')+'</div>'
+        + (left>0 ? '<div style="text-align:center;margin:18px 0 6px;"><button class="shuffle-btn" type="button" id="recipeMoreBtn">Show '+Math.min(12,left)+' more ('+left+' left)</button></div>' : '');
+      const mb = document.getElementById('recipeMoreBtn');
+      if(mb) mb.addEventListener('click', ()=>{ recipeLimit += 12; renderRecipes(); });
     }
 
     recipeGridEl.querySelectorAll('[data-toggle-recipe]').forEach(btn=>{
@@ -6634,6 +6704,7 @@
 
   function setPlannersSub(sub){
     plannersSub = sub;
+    if(window.plPickSync) window.plPickSync(sub);
     if(mainTab==='planners') setHash('#/planners/'+sub);
     document.querySelectorAll('#plannersSubnav .subtab').forEach(b=>b.classList.toggle('active', b.getAttribute('data-psub')===sub));
     document.getElementById('todayTab').hidden = sub!=='today';
@@ -7784,9 +7855,15 @@
     const sections = [
       {title:'Play & learn', note:'For kids', tiles:[
         {emoji:'🎯', label:'Fruit Shooter', sub:'Shoot the fruit, dodge the junk', go:'game:shooter', c:'#FFE4EC'},
-        {emoji:'🔎', label:'Explore foods', sub:ITEMS.length+' foods to discover', go:'explore', c:'#E8F0FF'},
+        {emoji:'🔎', label:'Find foods', sub:ITEMS.length+' foods to discover', go:'explore', c:'#E8F0FF'},
         {emoji:'🍓', label:'Food Crush', sub:'Match 3 and learn facts', go:'game:match3', c:'#FFF1DC'},
-        {emoji:'🧠', label:'More games', sub:'Memory, quiz, speed sort', go:'game:guess', c:'#EAF8EE'},
+        {emoji:'🧩', label:'Brain games', sub:'Memory, quiz, speed sort', go:'game:guess', c:'#EAF8EE'},
+      ]},
+      {title:'Feel good', note:'For kids', tiles:[
+        {emoji:'🧘', label:'Yoga Time', sub:'Guided poses and calm', go:'planners:yoga', c:'#EAF8EE'},
+        {emoji:'💡', label:'Brain Boost', sub:'Focus tips, no pills', go:'planners:brain', c:'#E8F0FF'},
+        {emoji:'🌟', label:'Happy Day', sub:'Daily habit streak', go:'planners:happy', c:'#FFF1DC'},
+        {emoji:'🔪', label:'Kid Chef 10+', sub:'No-fire recipes', go:'discover:kidchef', c:'#FFE4EC'},
       ]},
       {title:'Plan & cook', note:'For parents', tiles:[
         {emoji:'👪', label:'Today for my kids', sub:todayHomeSub()+' · what to cook', go:'planners:today', c:'#FFE4EC'},
@@ -7801,7 +7878,7 @@
         {emoji:'⭐', label:'My badges', sub:earned+' of '+BADGES.length+' earned', go:'collect', c:'#FFF1DC'},
       ]},
     ];
-    let html = '<div class="home-hello"><h1>'+homeGreeting()+'! 👋</h1><p>What would you like to do today?</p></div>'
+    let html = '<div class="home-hello"><h1>'+homeGreeting()+'! 👋</h1><p>What would you like to do today?</p>'+profileChipHtml()+'</div>'
       + '<button class="home-fod" type="button" data-home="food:'+food.id+'">'
         + '<span class="fod-emoji" aria-hidden="true">'+food.emoji+'</span>'
         + '<span class="fod-text"><small>Food of the day</small><b>'+food.name+'</b><span>'+food.fact+'</span></span>'
@@ -7821,10 +7898,12 @@
   function homeGo(go){
     const p = go.split(':');
     if(p[0]==='food'){ goToFood(p[1]); return; }
+    if(p[0]==='profile'){ openProfile(); return; }
     setMainTab(p[0]);
     if(p[0]==='game' && p[1]) setPlayGame(p[1]);
     if(p[0]==='planners' && p[1]) setPlannersSub(p[1]);
-    if(p[0]==='discover' && p[1]) setDiscoverSub(p[1]);
+    if(p[0]==='discover' && p[1]==='kidchef'){ setDiscoverSub('recipes'); recipeKidChef = true; renderRecipes(); }
+    else if(p[0]==='discover' && p[1]) setDiscoverSub(p[1]);
     if(p[2]==='shop') setTimeout(()=>{ const s=document.getElementById('mpShop'); if(s) try{ s.scrollIntoView({behavior:reducedMotion()?'auto':'smooth', block:'start'}); }catch(e){} }, 120);
   }
   document.getElementById('homeTab').addEventListener('click', e=>{
@@ -7852,6 +7931,7 @@
     const dir = TAB_ORDER.indexOf(tab) >= TAB_ORDER.indexOf(lastTabForAnim) ? 'page-enter' : 'page-enter-back';
     if(el && !reducedMotion() && tab!==lastTabForAnim){ el.classList.remove('page-enter','page-enter-back'); void el.offsetWidth; el.classList.add(dir); }
     lastTabForAnim = tab;
+    try{ updateStars(); }catch(e){}
     try{ window.scrollTo(0,0); }catch(e){}
   }
   function showHome(){
@@ -8005,6 +8085,9 @@
     return NUTRI_TIPS[nutriDeck.pop()];
   }
   function nutriOpen(){
+    if(!document.getElementById('nutriActions').hidden){ return; }
+    document.querySelector('#nutriBubble .nt-kicker').textContent = '💡 Nutri tip';
+    document.getElementById('nutriFoot').hidden = false;
     const tx = document.getElementById('nutriText');
     tx.textContent = nutriNextTip();
     nutriBubble.style.animation='none'; void nutriBubble.offsetWidth; nutriBubble.style.animation='';
@@ -8015,11 +8098,132 @@
   function nutriClose(){ nutriBubble.hidden = true; nutriBtn.setAttribute('aria-expanded','false'); }
   nutriBtn.addEventListener('click', nutriOpen);
   document.getElementById('nutriClose').addEventListener('click', nutriClose);
-  document.addEventListener('keydown', e=>{ if(e.key==='Escape') nutriClose(); });
-  document.addEventListener('click', e=>{ if(!nutriBubble.hidden && !nutriFab.contains(e.target)) nutriClose(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if(!document.getElementById('nutriActions').hidden){ try{ tourEnd(); }catch(err){} } else nutriClose(); } });
+  document.addEventListener('click', e=>{ const inside = (e.composedPath ? e.composedPath().indexOf(nutriFab)>-1 : nutriFab.contains(e.target)); const touring = !document.getElementById('nutriActions').hidden; if(!nutriBubble.hidden && !inside && !touring) nutriClose(); });
   function nutriSyncVisible(){ const inApp = !document.getElementById('mainAppWrap').hidden; nutriFab.hidden = !inApp; if(!inApp) nutriClose(); nutriSyncDot(); }
   new MutationObserver(nutriSyncVisible).observe(document.getElementById('mainAppWrap'), {attributes:true, attributeFilter:['hidden']});
   nutriSyncVisible();
+
+
+  /* ================= UX pass: stars, profile, tour, planner picker, Nutri behaviour ================= */
+  function updateStars(){
+    const n = BADGES.filter(b=>{ try{ return b.getCurrent()>=b.target; }catch(e){ return false; } }).length;
+    const el = document.getElementById('topbarStarN'); if(el) el.textContent = n;
+  }
+  document.getElementById('topbarStars').addEventListener('click', ()=>setMainTab('collect'));
+
+  // Profile (asked once, reused everywhere)
+  const PF_KEY = 'hn_profile_v1';
+  let profile = null;
+  try{ profile = JSON.parse(localStorage.getItem(PF_KEY)||'null'); }catch(e){}
+  function pfGroup(a){ return a<=3?'1-3':a<=8?'4-8':a<=13?'9-13':'14-18'; }
+  function applyProfile(){
+    if(!profile) return;
+    try{
+      rdaAge = pfGroup(profile.age); rdaSex = profile.sex==='boy'?'male':'female'; renderRdaSidebar();
+      const ba=document.getElementById('buddyAge'), bs=document.getElementById('buddySex'), bm=document.getElementById('buddyMode');
+      if(ba){ ba.value = profile.age; ba.dispatchEvent(new Event('input',{bubbles:true})); ba.dispatchEvent(new Event('change',{bubbles:true})); }
+      if(bs){ bs.value = profile.sex==='boy'?'male':'female'; bs.dispatchEvent(new Event('change',{bubbles:true})); }
+      if(bm){ bm.value = profile.role==='kid'?'kid':'parent'; bm.dispatchEvent(new Event('change',{bubbles:true})); }
+      happyData.age = Math.max(5, Math.min(18, profile.age)); happySave();
+    }catch(e){}
+  }
+  function profileChipHtml(){
+    return profile
+      ? '<button class="home-prof" type="button" data-home="profile">'+(profile.role==='kid'?'🧒 Kid':'👪 Parent')+' · '+profile.age+' · Change</button>'
+      : '<button class="home-prof" type="button" data-home="profile">👤 Set up for you</button>';
+  }
+  const pfEl = document.getElementById('profileModal');
+  let pfDraft = {role:'kid', age:10, sex:'girl'};
+  function pfPaint(){
+    pfEl.querySelectorAll('[data-pf-role]').forEach(b=>b.setAttribute('aria-pressed', String(b.getAttribute('data-pf-role')===pfDraft.role)));
+    pfEl.querySelectorAll('[data-pf-sex]').forEach(b=>b.setAttribute('aria-pressed', String(b.getAttribute('data-pf-sex')===pfDraft.sex)));
+    document.getElementById('pfAge').textContent = pfDraft.age;
+    document.getElementById('pfAgeLabel').textContent = pfDraft.role==='kid' ? 'How old are you?' : 'How old is your child?';
+  }
+  function openProfile(){ if(profile) pfDraft = {role:profile.role, age:profile.age, sex:profile.sex}; pfPaint(); pfEl.hidden=false; document.getElementById('pfGo').focus(); }
+  function closeProfile(){ pfEl.hidden = true; try{ renderHome(); }catch(e){} maybeTour(); }
+  pfEl.addEventListener('click', e=>{
+    const r = e.target.closest('[data-pf-role]'); if(r){ pfDraft.role = r.getAttribute('data-pf-role'); pfPaint(); return; }
+    const x = e.target.closest('[data-pf-sex]'); if(x){ pfDraft.sex = x.getAttribute('data-pf-sex'); pfPaint(); }
+  });
+  document.getElementById('pfMinus').addEventListener('click', ()=>{ pfDraft.age = Math.max(3, pfDraft.age-1); pfPaint(); });
+  document.getElementById('pfPlus').addEventListener('click', ()=>{ pfDraft.age = Math.min(18, pfDraft.age+1); pfPaint(); });
+  document.getElementById('pfGo').addEventListener('click', ()=>{
+    profile = {role:pfDraft.role, age:pfDraft.age, sex:pfDraft.sex};
+    try{ localStorage.setItem(PF_KEY, JSON.stringify(profile)); }catch(e){}
+    applyProfile(); closeProfile();
+  });
+  document.getElementById('pfSkip').addEventListener('click', ()=>{ try{ localStorage.setItem('hn_profile_skip','1'); }catch(e){} closeProfile(); });
+  function maybeProfile(){
+    let skipped=false; try{ skipped = !!localStorage.getItem('hn_profile_skip'); }catch(e){}
+    if(!profile && !skipped){ setTimeout(openProfile, 500); return true; }
+    return false;
+  }
+
+  // First-time tour with Nutri
+  const TOUR = [
+    'Hi, I’m Nutri! 👋 Tap me any time for a food tip.',
+    '🎮 Kids: play games, find foods, do yoga and earn stickers. Look under “Play & learn” and “Feel good” on Home.',
+    '🍳 Parents: plan meals, see what your kids need today, and find recipes under “Plan & cook”.'
+  ];
+  let tourI = 0;
+  function tourShow(){
+    const nb=document.getElementById('nutriBubble'), act=document.getElementById('nutriActions');
+    document.querySelector('#nutriBubble .nt-kicker').textContent = '👋 Quick tour '+(tourI+1)+'/'+TOUR.length;
+    document.getElementById('nutriText').textContent = TOUR[tourI];
+    document.getElementById('nutriFoot').hidden = true;
+    act.hidden = false;
+    act.innerHTML = (tourI<TOUR.length-1 ? '<button class="nt-btn" type="button" data-tour="next">Next →</button>' : '<button class="nt-btn" type="button" data-tour="done">Got it!</button>')
+      + (tourI<TOUR.length-1 ? '<button class="nt-btn ghost" type="button" data-tour="done">Skip</button>' : '');
+    nb.hidden = false; nutriBtn.setAttribute('aria-expanded','true');
+    nb.style.animation='none'; void nb.offsetWidth; nb.style.animation='';
+  }
+  function tourEnd(){
+    try{ localStorage.setItem('hn_tour_done','1'); }catch(e){}
+    document.getElementById('nutriActions').hidden = true;
+    document.getElementById('nutriFoot').hidden = false;
+    document.querySelector('#nutriBubble .nt-kicker').textContent = '💡 Nutri tip';
+    nutriClose();
+  }
+  document.getElementById('nutriActions').addEventListener('click', e=>{
+    const b = e.target.closest('[data-tour]'); if(!b) return;
+    if(b.getAttribute('data-tour')==='next'){ tourI++; tourShow(); } else tourEnd();
+  });
+  function maybeTour(){
+    let done=false; try{ done = !!localStorage.getItem('hn_tour_done'); }catch(e){}
+    if(done || !pfEl.hidden) return;
+    setTimeout(()=>{ if(!nutriFab.hidden){ tourI=0; tourShow(); } }, 700);
+  }
+
+  // Nutri: dim while scrolling, hide while typing
+  (function(){
+    let t=null;
+    window.addEventListener('scroll', ()=>{ nutriFab.classList.add('dim'); clearTimeout(t); t=setTimeout(()=>nutriFab.classList.remove('dim'), 900); }, {passive:true});
+    document.addEventListener('focusin', e=>{ if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type!=='radio' && e.target.type!=='checkbox') nutriFab.classList.add('typing'); });
+    document.addEventListener('focusout', ()=>nutriFab.classList.remove('typing'));
+  })();
+
+  // Planners picker (phones)
+  (function(){
+    const nav = document.getElementById('plannersSubnav'), grid = document.getElementById('plGrid'), btn = document.getElementById('plPickBtn');
+    grid.innerHTML = [...nav.querySelectorAll('[data-psub]')].map(b=>{
+      const t = b.textContent.trim(), i = t.indexOf(' ');
+      return '<button class="pl-card" type="button" data-pl="'+b.getAttribute('data-psub')+'"><span class="e">'+t.slice(0,i)+'</span><span>'+t.slice(i+1)+'</span></button>';
+    }).join('');
+    window.plPickSync = function(sub){
+      const src = nav.querySelector('[data-psub="'+sub+'"]'); if(!src) return;
+      document.getElementById('plPickLabel').textContent = src.textContent.trim();
+      grid.querySelectorAll('.pl-card').forEach(c=>c.classList.toggle('active', c.getAttribute('data-pl')===sub));
+    };
+    btn.addEventListener('click', ()=>{ const open = grid.hidden; grid.hidden = !open; btn.setAttribute('aria-expanded', String(open)); document.getElementById('plPickHint').textContent = open ? 'Close ▴' : 'All planners ▾'; });
+    grid.addEventListener('click', e=>{
+      const c = e.target.closest('[data-pl]'); if(!c) return;
+      setPlannersSub(c.getAttribute('data-pl'));
+      grid.hidden = true; btn.setAttribute('aria-expanded','false'); document.getElementById('plPickHint').textContent = 'All planners ▾';
+      try{ document.getElementById('plPicker').scrollIntoView({block:'start'}); }catch(err){}
+    });
+  })();
 
   /* ================= About Satvik ================= */
   const aboutEl = document.getElementById('aboutScreen');
@@ -8048,6 +8252,7 @@
   document.getElementById('aboutBuddy').addEventListener('click', ()=>{ closeAbout(); enterApp(true); });
   document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAbout(); });
 
+  try{ applyProfile(); }catch(e){}
   /* ================= Landing screen ================= */
   function enterApp(jumpToBuddy, skipTab){
     document.getElementById('landingScreen').hidden = true;
@@ -8056,6 +8261,7 @@
     syncTopbarH();
     if(!jumpToBuddy && !skipTab) setMainTab('home');
     try{ localStorage.setItem('happynutri-seen','1'); }catch(e){}
+    try{ updateStars(); if(!maybeProfile()) maybeTour(); }catch(e){}
     if(jumpToBuddy){
       setMainTab('planners');
       setPlannersSub('buddy');
