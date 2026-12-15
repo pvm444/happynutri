@@ -452,6 +452,27 @@
   .hn-mark{width:112px;height:112px;filter:drop-shadow(0 8px 14px rgba(232,90,0,.28));}
   .buddy-mark{width:28px;height:28px;}
   @media (prefers-reduced-motion: reduce){ .hn-mark,.hn-armR,.hn-eyes{animation:none;} }
+
+  /* ===== Nutri floating tip buddy ===== */
+  #nutriFab{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;}
+  #nutriFab[hidden]{display:none;}
+  #nutriBtn{pointer-events:auto;width:76px;height:76px;border:none;background:none;padding:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 8px 14px rgba(232,90,0,.35));animation:nutriBob 3.2s ease-in-out infinite;}
+  #nutriBtn svg{width:100%;height:100%;display:block;}
+  #nutriBtn:hover{animation-duration:1.6s;}
+  #nutriBtn:focus-visible{outline:3px solid #262626;outline-offset:3px;border-radius:50%;}
+  #nutriBtn .nutri-dot{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#262626;color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;border:2px solid #fff;animation:nutriPing 1.6s ease-out infinite;}
+  #nutriBtn .nutri-dot[hidden]{display:none;}
+  @keyframes nutriPing{0%{box-shadow:0 0 0 0 rgba(38,38,38,.45);}100%{box-shadow:0 0 0 12px rgba(38,38,38,0);}}
+  #nutriBubble{pointer-events:auto;position:relative;width:min(290px,calc(100vw - 32px));background:#fff;border:2px solid var(--line);border-radius:20px 20px 6px 20px;padding:14px 16px 14px;box-shadow:0 14px 34px rgba(38,38,38,.22);transform-origin:100% 100%;animation:nutriPop .28s cubic-bezier(.2,1.4,.4,1);}
+  #nutriBubble[hidden]{display:none;}
+  @keyframes nutriPop{from{opacity:0;transform:scale(.6) translateY(10px);}to{opacity:1;transform:none;}}
+  #nutriBubble .nt-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;}
+  #nutriBubble .nt-kicker{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#C94A00;}
+  #nutriBubble .nt-x{border:none;background:#F1F5F8;color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:800;cursor:pointer;}
+  #nutriBubble .nt-text{margin:0;font-size:15.5px;line-height:1.5;color:var(--ink);font-weight:600;}
+  #nutriBubble .nt-foot{margin:8px 0 0;font-size:12px;color:var(--muted);}
+  @media (max-width:760px){ #nutriFab{bottom:calc(86px + env(safe-area-inset-bottom));right:10px;} #nutriBtn{width:64px;height:64px;} }
+  @media (prefers-reduced-motion: reduce){ #nutriBtn,#nutriBubble,#nutriBtn .nutri-dot{animation:none;} }
   /* ===== About Satvik ===== */
   #aboutScreen{position:fixed;inset:0;z-index:140;overflow-y:auto;-webkit-overflow-scrolling:touch;background:
     radial-gradient(520px 380px at 100% 0%,#FF5A00 0%,rgba(255,170,120,.55) 38%,transparent 72%),
@@ -1537,6 +1558,16 @@
     <p class="ab-note">Made with 💛 by Satvik. Fuel up. Level up.</p>
   </div>
 </section>
+
+
+<div id="nutriFab" hidden>
+  <div id="nutriBubble" role="dialog" aria-label="Tip of the day" hidden>
+    <div class="nt-head"><span class="nt-kicker">💡 Tip of the day</span><button class="nt-x" id="nutriClose" type="button" aria-label="Close tip">✕</button></div>
+    <p class="nt-text" id="nutriText"></p>
+    <p class="nt-foot">A new tip comes every day.</p>
+  </div>
+  <button id="nutriBtn" type="button" aria-label="Nutri the apple: tap for today's tip" aria-expanded="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#hnMark"/></svg><span class="nutri-dot" id="nutriDot" aria-hidden="true">1</span></button>
+</div>
 
 <header class="topbar" id="topbar" hidden>
   <div class="topbar-in">
@@ -7923,6 +7954,64 @@
   }
   window.addEventListener('resize', syncTopbarH);
 
+
+
+  /* ================= Nutri: tip of the day ================= */
+  const NUTRI_TIPS = [
+    'Eat the rainbow! Different colours of fruits and veggies bring different nutrients. Try to get 4 colours on your plate today. 🌈',
+    'Vitamin C helps your body take in iron from plant foods. Squeeze some lemon on your dal or greens. 🍋',
+    'Your teen years are when your body builds most of its bones. Curd, milk, paneer and ragi all bring calcium. 🦴',
+    'Sleep is a real superpower. Kids 6 to 12 need about 9 to 12 hours, and teens about 8 to 10. 😴',
+    'Keep a water bottle next to you today and sip all day, not just when you’re super thirsty. 💧',
+    'Guava has more vitamin C than an orange, gram for gram. Check it yourself in Explore! 🍈',
+    'Start your day with some protein, like egg, paneer, sprouts or curd. It keeps you full for longer. 🍳',
+    'Fruit beats fruit juice most days, because you also get the fibre that feeds your gut. 🍎',
+    'Aim for 60 minutes of moving today. Playing, cycling and dancing all count! 🏃',
+    'Orange foods like carrot and pumpkin have beta-carotene, which your body turns into vitamin A for your eyes. 🥕',
+    'Some nutrients are needed every day (like vitamin C and the B vitamins), and some get stored (like vitamins A, D and B12). The Explorer shows which is which! ⚡',
+    'Going outside in daylight helps your body make vitamin D. Another good reason to play outside. ☀️',
+    'Eat slowly. Your tummy takes a little while to tell your brain it’s full. 🐢',
+    'Try one fruit or veggie you’ve never tasted this week. New foods can become favourites. 🥭',
+    'A small handful of nuts is a great snack with protein and healthy fats, unless you’re allergic. 🥜',
+    'Pair snacks to stay full: fruit with curd, or apple with a few nuts. 🍏',
+    'Bananas bring potassium, which your muscles like. Great before sports! 🍌',
+    'Try switching screens off an hour before bed. It helps you fall asleep. 📵',
+    'Always wash fruits and veggies before you eat them. 🚿',
+    'Spinach, methi and other leafy greens have iron, and they love a squeeze of lemon. 🥬',
+    'Energy drinks are not for kids. Water, nimbu pani or coconut water are better. 🥥',
+    'Take three slow deep breaths before a meal or a test. It’s a quick yoga reset. 🧘',
+    'Curd has friendly bacteria that are good for your gut. 🥛',
+    'Cook with your family! At 10+, try a no-fire chaat in Kid Chef. 🔪',
+    'Your brain loves omega-3 from foods like walnuts, flaxseed and fish. 🧠',
+    'Don’t skip breakfast on a test day. Your brain runs on the fuel you give it. 📝',
+    'Whole grains like ragi, oats and brown rice give slower, steadier energy than white bread or sweets. 🌾',
+    'Sprouting moong or chana turns it into a crunchy, protein-packed snack. 🌱',
+    'Mangoes have vitamin A and vitamin C. Enjoy them in season! 🥭',
+    'Light yellow pee usually means you’re drinking enough water. Dark yellow means drink more! 🚰',
+    'Say thank you to whoever cooked your meal today. It feels good for both of you. 💛',
+    'Colourful plate, full water bottle, good sleep, some movement. That’s a Happy Day! 🌟'
+  ];
+  const nutriFab = document.getElementById('nutriFab');
+  const nutriBubble = document.getElementById('nutriBubble');
+  const nutriBtn = document.getElementById('nutriBtn');
+  function nutriTodayKey(){ const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+  function nutriTodayTip(){ return NUTRI_TIPS[getDayOfYear(new Date()) % NUTRI_TIPS.length]; }
+  function nutriSeen(){ try{ return localStorage.getItem('hn_tip_seen')===nutriTodayKey(); }catch(e){ return false; } }
+  function nutriSyncDot(){ document.getElementById('nutriDot').hidden = nutriSeen(); }
+  function nutriOpen(){
+    document.getElementById('nutriText').textContent = nutriTodayTip();
+    nutriBubble.hidden = false; nutriBtn.setAttribute('aria-expanded','true');
+    try{ localStorage.setItem('hn_tip_seen', nutriTodayKey()); }catch(e){}
+    nutriSyncDot();
+  }
+  function nutriClose(){ nutriBubble.hidden = true; nutriBtn.setAttribute('aria-expanded','false'); }
+  nutriBtn.addEventListener('click', ()=>{ nutriBubble.hidden ? nutriOpen() : nutriClose(); });
+  document.getElementById('nutriClose').addEventListener('click', nutriClose);
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') nutriClose(); });
+  document.addEventListener('click', e=>{ if(!nutriBubble.hidden && !nutriFab.contains(e.target)) nutriClose(); });
+  function nutriSyncVisible(){ const inApp = !document.getElementById('mainAppWrap').hidden; nutriFab.hidden = !inApp; if(!inApp) nutriClose(); nutriSyncDot(); }
+  new MutationObserver(nutriSyncVisible).observe(document.getElementById('mainAppWrap'), {attributes:true, attributeFilter:['hidden']});
+  nutriSyncVisible();
 
   /* ================= About Satvik ================= */
   const aboutEl = document.getElementById('aboutScreen');
