@@ -545,6 +545,38 @@
     small,.wl-name,.wheel-leg span,.tn-title span,.filter-label,.fname,.sp-pct,.sp-kind,.ks-b,.pod-label,.pod-value,.dex-lvl-text small{font-size:12px !important;}
     .fname{line-height:1.15;}
   }
+
+  /* ===== UX pass 2 ===== */
+  /* Collect tab lives behind the badges pill everywhere */
+  .maintab.mt-desk{display:none !important;}
+  .topbar-stars{display:flex !important;align-items:center;gap:5px;margin-left:8px;background:#FFF1DC;border:2px solid #FFD29A;border-radius:999px;padding:6px 12px;min-height:40px;font-weight:900;font-size:14px;color:var(--ink);cursor:pointer;flex:none;position:static;transform:none;}
+  .topbar-stars .ts-l{font-weight:800;font-size:13px;}
+  @media (max-width:760px){ .topbar-stars{position:absolute !important;right:12px;top:50%;transform:translateY(-50%) !important;margin-left:0;} }
+  /* Play: sections switch */
+  .play-areas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 14px;}
+  .pa-btn{min-height:46px;border:2px solid var(--line);background:#fff;border-radius:14px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;padding:6px 4px;}
+  .pa-btn.active{background:var(--coral);border-color:var(--coral);color:#fff;}
+  @media (max-width:760px){
+    #gameTab .game-panel .game-picker{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;gap:8px;margin:0 0 14px;padding:0;}
+    #gameTab .game-panel .game-pick-btn{flex-direction:column;border-radius:16px;padding:8px 4px;min-height:76px;font-size:12.5px;line-height:1.15;justify-content:center;text-align:center;}
+    #gameTab .game-panel .game-pick-btn .gp-emoji{font-size:26px;}
+  }
+  /* Home: More toggle, young kids, desktop layout */
+  .home-more{display:block;width:100%;margin:18px 0 4px;background:#fff;border:2px dashed var(--line);border-radius:16px;min-height:48px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;}
+  #homeTab.young .ht-text small{display:none;}
+  #homeTab.young .ht-emoji{font-size:34px;}
+  @media (min-width:961px){
+    #homeTab:not([hidden]){max-width:1040px;display:grid;grid-template-columns:1fr 1.15fr;column-gap:28px;align-items:center;}
+    #homeTab .home-hello{grid-column:1;}
+    #homeTab .home-fod{grid-column:2;margin:0;}
+    #homeTab .home-today,#homeTab .home-sec,#homeTab .home-more{grid-column:1/-1;}
+  }
+  /* Recipes filters panel */
+  .recipe-filters .more-filters{margin:4px 0 10px;}
+  /* Form radios in brand colour */
+  input[type=radio],input[type=checkbox]{accent-color:#FF6600;}
+  .foot-notes{margin-top:6px;}
+  .foot-notes summary{cursor:pointer;color:#C94A00;font-weight:800;min-height:44px;display:inline-flex;align-items:center;}
   /* ===== About Satvik ===== */
   #aboutScreen{position:fixed;inset:0;z-index:140;overflow-y:auto;-webkit-overflow-scrolling:touch;background:
     radial-gradient(520px 380px at 100% 0%,#FF5A00 0%,rgba(255,170,120,.55) 38%,transparent 72%),
@@ -1627,11 +1659,11 @@
     <button class="maintab active" data-tab="home" type="button" style="--tab-c:var(--coral)"><span class="mt-e">🏠</span><span class="mt-l">Home</span></button>
     <button class="maintab" data-tab="explore" type="button" style="--tab-c:var(--coral)"><span class="mt-e">🔎</span><span class="mt-l">Explore</span></button>
     <button class="maintab" data-tab="game" type="button" style="--tab-c:var(--lime)"><span class="mt-e">🎮</span><span class="mt-l">Play</span></button>
-    <button class="maintab" data-tab="discover" type="button" style="--tab-c:var(--purple)"><span class="mt-e">🧭</span><span class="mt-l">Discover</span></button>
+    <button class="maintab" data-tab="discover" type="button" style="--tab-c:var(--purple)"><span class="mt-e">🍳</span><span class="mt-l">Recipes</span></button>
     <button class="maintab" data-tab="planners" type="button" style="--tab-c:var(--sky)"><span class="mt-e">🗓️</span><span class="mt-l">Plan</span></button>
     <button class="maintab mt-desk" data-tab="collect" type="button" style="--tab-c:var(--pink)"><span class="mt-e">⭐</span><span class="mt-l">Collect</span></button>
   </nav>
-  <button class="topbar-stars" id="topbarStars" type="button" aria-label="My badges">⭐ <span id="topbarStarN">0</span></button>
+  <button class="topbar-stars" id="topbarStars" type="button" aria-label="My badges">⭐ <span id="topbarStarN">0</span><span class="ts-l">Badges</span></button>
   </div>
 </header>
 <div class="wrap" id="mainAppWrap" hidden>
@@ -1681,6 +1713,12 @@
   </section>
 
   <section id="gameTab" hidden>
+    <nav class="play-areas" id="playAreas" aria-label="Play sections">
+      <button class="pa-btn active" type="button" data-play-area="games">🎮 Games</button>
+      <button class="pa-btn" type="button" data-play-area="yoga">🧘 Yoga</button>
+      <button class="pa-btn" type="button" data-play-area="brain">💡 Brain</button>
+      <button class="pa-btn" type="button" data-play-area="happy">🌟 Happy</button>
+    </nav>
     <div class="panel game-panel">
       <div class="game-picker" id="gamePicker">
         <button class="game-pick-btn active" data-play-game="guess" type="button"><span class="gp-emoji">🍎</span><span class="gp-label">Guess the Food</span></button>
@@ -1798,10 +1836,10 @@
       <input class="search-input" id="recipeSearch" type="text" placeholder="🔍 Search recipes or ingredients (e.g. paneer, chicken, pasta)..." aria-label="Search recipes" style="width:100%;margin-bottom:14px;">
       <div class="recipe-filters">
         <div class="recipe-filter-row" id="mealFilter"></div>
-        <div class="recipe-filter-row" id="cuisineFilter"></div>
-        <details class="more-filters">
-          <summary>⚙️ More filters (diet, difficulty, filling)</summary>
+        <details class="more-filters" id="recipeFilterPanel">
+          <summary id="recipeFilterSummary">🎚️ Filters</summary>
           <div class="more-filters-body">
+            <div class="recipe-filter-row" id="cuisineFilter"></div>
             <div class="recipe-filter-row" id="dietFilter"></div>
             <div class="recipe-filter-row" id="diffFilter"></div>
             <div class="recipe-filter-row">
@@ -1882,14 +1920,11 @@
     </div>
     <nav class="discover-subnav" id="plannersSubnav">
       <button class="subtab active" data-psub="today" type="button" style="--sub-c:var(--coral)">👪 Today</button>
-      <button class="subtab" data-psub="happy" type="button" style="--sub-c:var(--mango)">🌟 Happy Day</button>
       <button class="subtab" data-psub="meal" type="button" style="--sub-c:var(--lime)">🗓️ Meal Planner</button>
       <button class="subtab" data-psub="sick" type="button" style="--sub-c:var(--coral)">🤒 Sick Day</button>
       <button class="subtab" data-psub="travel" type="button" style="--sub-c:var(--sky)">✈️ Travel</button>
       <button class="subtab" data-psub="growth" type="button" style="--sub-c:var(--lime)">📏 Growth Tracker</button>
       <button class="subtab" data-psub="care" type="button" style="--sub-c:var(--purple)">🩺 Find Care</button>
-      <button class="subtab" data-psub="yoga" type="button" style="--sub-c:var(--lime)">🧘 Yoga Time</button>
-      <button class="subtab" data-psub="brain" type="button" style="--sub-c:var(--sky)">🧠 Brain Boost</button>
       <button class="subtab" data-psub="videos" type="button" style="--sub-c:var(--pink)">📺 Health Videos</button>
       <button class="subtab" data-psub="faq" type="button" style="--sub-c:var(--mango)">💬 Common Questions</button>
       <button class="subtab" data-psub="buddy" type="button" style="--sub-c:var(--coral)">🤖 HappyNutri Buddy</button>
@@ -2112,11 +2147,14 @@
 
   <footer>
     <button class="about-link" id="footerAboutBtn" type="button">👋 About Satvik, the maker</button><br>
-    Nutrient values are approximate, drawn from typical published averages for raw or dry produce per 100&nbsp;g, and will vary by variety, ripeness, and growing conditions.<br>
-    Percent Daily Values (%DV) are based on general adult reference intakes and are for context only, not medical advice.<br>
-    Peak seasons reflect typical Northern Hemisphere harvest timing — many items are available year-round through imports and storage.<br>
-    This is a curated selection, not an exhaustive global list — hundreds of regional fruits, vegetables, and dishes aren't included.<br>
-    Photos are fetched live from Wikipedia and need an internet connection to load; everything else on this page works fully offline. Photo credit: Wikipedia contributors.
+    HappyNutri shares general nutrition information, not medical advice.
+    <details class="foot-notes"><summary>About our data ▾</summary>
+      Nutrient values are approximate, drawn from typical published averages for raw or dry produce per 100&nbsp;g, and will vary by variety, ripeness, and growing conditions.<br>
+      Percent Daily Values (%DV) are based on general adult reference intakes and are for context only.<br>
+      Peak seasons reflect typical Northern Hemisphere harvest timing — many items are available year-round through imports and storage.<br>
+      This is a curated selection, not an exhaustive global list.<br>
+      Photos are fetched live from Wikipedia and need an internet connection to load; everything else works offline. Photo credit: Wikipedia contributors.
+    </details>
   </footer>
 
   </div>
@@ -4579,6 +4617,9 @@
       + '</div>'
       + '</div>';
 
+    const nf = (recipeCuisine!=='all'?1:0)+(recipeDiet!=='all'?1:0)+(recipeDiff!=='all'?1:0)+(recipeFillOnly?1:0)+(recipeFavOnly?1:0);
+    const fs = document.getElementById('recipeFilterSummary'); if(fs) fs.textContent = '🎚️ Filters'+(nf?' ('+nf+')':'');
+    recipeSpotlightEl.hidden = !!(nf || recipeKidChef || recipeQuery || recipeMeal!=='all');
     const list = filteredRecipes();
     const sig = [recipeCuisine,recipeDiet,recipeDiff,recipeMeal,recipeFillOnly,recipeFavOnly,recipeKidChef,recipeQuery].join('|');
     if(sig!==recipeSig){ recipeSig = sig; recipeLimit = 12; }
@@ -4902,6 +4943,7 @@
 
   /* ================= Play tab: game picker ================= */
   let activeGame = 'guess';
+  let playArea = 'games';
   function setPlayGame(game){
     if(game !== 'speedsort' && speedSortState.timerId){
       clearInterval(speedSortState.timerId);
@@ -6703,6 +6745,7 @@
   }
 
   function setPlannersSub(sub){
+    if(sub==='yoga' || sub==='brain' || sub==='happy'){ setMainTab('game'); setPlayArea(sub); return; }
     plannersSub = sub;
     if(window.plPickSync) window.plPickSync(sub);
     if(mainTab==='planners') setHash('#/planners/'+sub);
@@ -6716,11 +6759,6 @@
     document.getElementById('videosTab').hidden = sub!=='videos';
     document.getElementById('faqTab').hidden = sub!=='faq';
     document.getElementById('buddyTab').hidden = sub!=='buddy';
-    document.getElementById('yogaTab').hidden = sub!=='yoga';
-    document.getElementById('brainTab').hidden = sub!=='brain';
-    document.getElementById('happyTab').hidden = sub!=='happy';
-    if(sub!=='yoga') yogaStopAll();
-    if(sub!=='brain') brainStopAll();
     if(sub==='today') renderToday();
     if(sub==='meal') renderMealPlanner();
     if(sub==='sick') renderSick();
@@ -6730,9 +6768,6 @@
     if(sub==='videos') renderVideos();
     if(sub==='faq') renderFaq();
     if(sub==='buddy') renderBuddy();
-    if(sub==='yoga') renderYoga();
-    if(sub==='brain') renderBrain();
-    if(sub==='happy') renderHappy();
   }
 
   /* ================= Renderer: RDA sidebar (always visible) ================= */
@@ -7458,12 +7493,12 @@
       speedSortState.timerId = null;
       speedSortState.active = false;
     }
-    if(tab==='game') setPlayGame(activeGame);
+    if(tab==='game') setPlayArea(playArea);
     if(tab==='discover') setDiscoverSub(discoverSub);
     if(tab==='planners') setPlannersSub(plannersSub);
     if(tab==='collect') renderCollect();
     if(tab==='home') renderHome();
-    closeSheet(); syncTopbarH(); if(tab!=='planners'){ yogaStopAll(); brainStopAll(); }
+    closeSheet(); syncTopbarH(); if(tab!=='game'){ yogaStopAll(); brainStopAll(); }
     setHash('#/'+TAB_HASH[tab]+(tab==='planners'?'/'+plannersSub:tab==='discover'?'/'+discoverSub:''));
     showPageEnter(tab);
   }
@@ -7717,7 +7752,7 @@
         + (fam.kids.length ? '<button class="mp-btn" type="button" data-tk-cancel>Cancel</button>' : '')
         + (fam.editing ? '<button class="mp-btn warn-text" type="button" data-tk-remove="'+k.id+'">Remove</button>' : '') + '</div></form>';
     }
-    if(!fam.kids.length){ root.querySelector('.tk-body').innerHTML = html; return; }
+    if(!fam.kids.length){ html += '<p class="tk-sample" style="text-align:center;margin:6px 0 0">or <button class="mp-btn" type="button" data-tk-sample>👀 See an example (Aarav, 8)</button></p>'; root.querySelector('.tk-body').innerHTML = html; return; }
 
     // Nutrient check per child
     html += '<div class="tk-cards">'+fam.kids.map(kid=>{
@@ -7786,7 +7821,8 @@
   todayTabEl.addEventListener('click', e=>{
     const t = e.target.closest ? e.target.closest('button') : null;
     if(!t) return;
-    if(t.hasAttribute('data-tk-add')){ fam.adding = true; fam.editing = null; renderToday(); const i=document.querySelector('#tkForm input[name=name]'); if(i) i.focus(); }
+    if(t.hasAttribute('data-tk-sample')){ fam.kids.push({id:'k'+Date.now().toString(36), name:'Aarav', age:8, sex:'boy'}); fam.adding=false; fam.editing=null; saveFam(); renderToday(); }
+    else if(t.hasAttribute('data-tk-add')){ fam.adding = true; fam.editing = null; renderToday(); const i=document.querySelector('#tkForm input[name=name]'); if(i) i.focus(); }
     else if(t.hasAttribute('data-tk-edit')){ fam.editing = t.getAttribute('data-tk-edit'); fam.adding = false; renderToday(); }
     else if(t.hasAttribute('data-tk-cancel')){ fam.editing = null; fam.adding = false; renderToday(); }
     else if(t.hasAttribute('data-tk-remove')){ const id = t.getAttribute('data-tk-remove'); fam.kids = fam.kids.filter(k=>k.id!==id); fam.editing = null; saveFam(); renderToday(); }
@@ -7831,6 +7867,7 @@
   /* ================= Home: the starting point for kids and parents ================= */
   const TAB_ORDER = ['home','explore','game','discover','planners','collect'];
   let lastTabForAnim = 'home';
+  let homeMore = false;
   function homeFoodOfDay(){
     // Only foods with a real picture emoji (skip plain symbols like ♣ or ⚫)
     const FOODCP = [0x1F344,0x1F360,0x1F33D,0x1F330,0x1F336,0x1F951,0x1F952,0x1F954,0x1F955,0x1F95D,0x1F965,0x1F966,0x1F96C,0x1F96D,0x1FAD0,0x1FAD1,0x1FAD2,0x1FAD8,0x1FADB,0x1F9C4,0x1F9C5,0x1F33F,0x1F383];
@@ -7852,33 +7889,37 @@
     const todays = MEAL_SLOTS.map(s=>({s, r:recipeById(mealPlan[today][s.key])})).filter(x=>x.r);
     const planned = planCount();
     const earned = BADGES.filter(b=>{ try{ return b.getCurrent()>=b.target; }catch(e){ return false; } }).length;
-    const sections = [
-      {title:'Play & learn', note:'For kids', tiles:[
+    const G = {
+      play:{title:'Play & learn', note:'For kids', tiles:[
         {emoji:'🎯', label:'Fruit Shooter', sub:'Shoot the fruit, dodge the junk', go:'game:shooter', c:'#FFE4EC'},
         {emoji:'🔎', label:'Find foods', sub:ITEMS.length+' foods to discover', go:'explore', c:'#E8F0FF'},
         {emoji:'🍓', label:'Food Crush', sub:'Match 3 and learn facts', go:'game:match3', c:'#FFF1DC'},
         {emoji:'🧩', label:'Brain games', sub:'Memory, quiz, speed sort', go:'game:guess', c:'#EAF8EE'},
       ]},
-      {title:'Feel good', note:'For kids', tiles:[
-        {emoji:'🧘', label:'Yoga Time', sub:'Guided poses and calm', go:'planners:yoga', c:'#EAF8EE'},
-        {emoji:'💡', label:'Brain Boost', sub:'Focus tips, no pills', go:'planners:brain', c:'#E8F0FF'},
-        {emoji:'🌟', label:'Happy Day', sub:'Daily habit streak', go:'planners:happy', c:'#FFF1DC'},
+      feel:{title:'Feel good', note:'For kids', tiles:[
+        {emoji:'🧘', label:'Yoga Time', sub:'Guided poses and calm', go:'game:yoga', c:'#EAF8EE'},
+        {emoji:'💡', label:'Brain Boost', sub:'Focus tips, no pills', go:'game:brain', c:'#E8F0FF'},
+        {emoji:'🌟', label:'Happy Day', sub:'Daily habit streak', go:'game:happy', c:'#FFF1DC'},
         {emoji:'🔪', label:'Kid Chef 10+', sub:'No-fire recipes', go:'discover:kidchef', c:'#FFE4EC'},
       ]},
-      {title:'Plan & cook', note:'For parents', tiles:[
+      plan:{title:'Plan & cook', note:'For parents', tiles:[
         {emoji:'👪', label:'Today for my kids', sub:todayHomeSub()+' · what to cook', go:'planners:today', c:'#FFE4EC'},
         {emoji:'🗓️', label:'Meal Planner', sub:planned ? planned+' of 28 meals planned' : 'Plan the week + shopping list', go:'planners:meal', c:'#EAF8EE'},
         {emoji:'🍳', label:'Recipes', sub:RECIPES.length+' with nutrients', go:'discover:recipes', c:'#FFF1DC'},
         {emoji:'🧒', label:'Kids’ Week', sub:'A ready-made week of meals', go:'discover:kids', c:'#E8F0FF'},
       ]},
-      {title:'Help & track', note:'', tiles:[
+      health:{title:'Health & help', note:'For parents', tiles:[
         {emoji:'🤖', label:'Ask Buddy', sub:'Quick food answers', go:'planners:buddy', c:'#FFF1E6'},
         {emoji:'📏', label:'Growth', sub:'Track height and weight', go:'planners:growth', c:'#E8F0FF'},
         {emoji:'🤒', label:'Sick day', sub:'Gentle foods that help', go:'planners:sick', c:'#FFE4EC'},
-        {emoji:'⭐', label:'My badges', sub:earned+' of '+BADGES.length+' earned', go:'collect', c:'#FFF1DC'},
+        {emoji:'🩺', label:'Find care', sub:'Find the right help', go:'planners:care', c:'#EAF8EE'},
       ]},
-    ];
-    let html = '<div class="home-hello"><h1>'+homeGreeting()+'! 👋</h1><p>What would you like to do today?</p>'+profileChipHtml()+'</div>'
+    };
+    const role = profile ? profile.role : null;
+    const order = role==='parent' ? ['plan','health','play','feel'] : role==='kid' ? ['play','feel','plan','health'] : ['play','plan','feel','health'];
+    const shownKeys = order.slice(0,2), moreKeys = order.slice(2);
+    const sections = (homeMore ? order : shownKeys).map(k=>G[k]);
+    let html = '<div class="home-hello"><h1>'+homeGreeting()+'! 👋</h1><p>'+(role==='kid' ? (profile.age<=9 ? 'Pick something fun!' : 'What’s the move today?') : 'What would you like to do today?')+'</p>'+profileChipHtml()+'</div>'
       + '<button class="home-fod" type="button" data-home="food:'+food.id+'">'
         + '<span class="fod-emoji" aria-hidden="true">'+food.emoji+'</span>'
         + '<span class="fod-text"><small>Food of the day</small><b>'+food.name+'</b><span>'+food.fact+'</span></span>'
@@ -7889,7 +7930,9 @@
     }
     html += sections.map(sec=>'<section class="home-sec"><h2>'+sec.title+(sec.note?' <span>'+sec.note+'</span>':'')+'</h2>'
       + '<div class="home-grid">'+sec.tiles.map(homeTile).join('')+'</div></section>').join('');
+    html += '<button class="home-more" type="button" data-home-more aria-expanded="'+homeMore+'">'+(homeMore ? 'Show less ▴' : 'More: '+moreKeys.map(k=>G[k].title).join(' · ')+' ▾')+'</button>';
     const el = document.getElementById('homeTab');
+    el.classList.toggle('young', !!(profile && profile.role==='kid' && profile.age<=9));
     el.innerHTML = html;
     if(!reducedMotion()){
       el.querySelectorAll('.home-fod, .home-today, .home-sec h2, .home-tile').forEach((n,i)=>{ n.style.setProperty('--d', (i*45)+'ms'); n.classList.add('rise'); });
@@ -7900,13 +7943,15 @@
     if(p[0]==='food'){ goToFood(p[1]); return; }
     if(p[0]==='profile'){ openProfile(); return; }
     setMainTab(p[0]);
-    if(p[0]==='game' && p[1]) setPlayGame(p[1]);
+    if(p[0]==='game' && p[1]){ if(p[1]==='yoga'||p[1]==='brain'||p[1]==='happy') setPlayArea(p[1]); else { setPlayArea('games'); setPlayGame(p[1]); } }
     if(p[0]==='planners' && p[1]) setPlannersSub(p[1]);
     if(p[0]==='discover' && p[1]==='kidchef'){ setDiscoverSub('recipes'); recipeKidChef = true; renderRecipes(); }
     else if(p[0]==='discover' && p[1]) setDiscoverSub(p[1]);
     if(p[2]==='shop') setTimeout(()=>{ const s=document.getElementById('mpShop'); if(s) try{ s.scrollIntoView({behavior:reducedMotion()?'auto':'smooth', block:'start'}); }catch(e){} }, 120);
   }
   document.getElementById('homeTab').addEventListener('click', e=>{
+    const mb = e.target.closest ? e.target.closest('[data-home-more]') : null;
+    if(mb){ homeMore = !homeMore; renderHome(); return; }
     const b = e.target.closest ? e.target.closest('[data-home]') : null;
     if(b) homeGo(b.getAttribute('data-home'));
   });
@@ -7962,6 +8007,7 @@
     setMainTab(tab);
     if(tab==='planners' && parts[1]) setPlannersSub(parts[1]);
     if(tab==='discover' && parts[1]) setDiscoverSub(parts[1]);
+    if(tab==='game' && parts[1] && ['games','yoga','brain','happy'].indexOf(parts[1])>-1) setPlayArea(parts[1]);
   }
   document.getElementById('topbarHome').addEventListener('click', ()=>{ enterApp(false, true); setMainTab('home'); });
   window.addEventListener('hashchange', routeFromHash);
@@ -8163,14 +8209,12 @@
 
   // First-time tour with Nutri
   const TOUR = [
-    'Hi, I’m Nutri! 👋 Tap me any time for a food tip.',
-    '🎮 Kids: play games, find foods, do yoga and earn stickers. Look under “Play & learn” and “Feel good” on Home.',
-    '🍳 Parents: plan meals, see what your kids need today, and find recipes under “Plan & cook”.'
+    'Hi, I’m Nutri! 👋 Tap me any time for a food tip.'
   ];
   let tourI = 0;
   function tourShow(){
     const nb=document.getElementById('nutriBubble'), act=document.getElementById('nutriActions');
-    document.querySelector('#nutriBubble .nt-kicker').textContent = '👋 Quick tour '+(tourI+1)+'/'+TOUR.length;
+    document.querySelector('#nutriBubble .nt-kicker').textContent = '👋 Hello';
     document.getElementById('nutriText').textContent = TOUR[tourI];
     document.getElementById('nutriFoot').hidden = true;
     act.hidden = false;
@@ -8193,7 +8237,7 @@
   function maybeTour(){
     let done=false; try{ done = !!localStorage.getItem('hn_tour_done'); }catch(e){}
     if(done || !pfEl.hidden) return;
-    setTimeout(()=>{ if(!nutriFab.hidden){ tourI=0; tourShow(); } }, 700);
+    setTimeout(()=>{ if(!nutriFab.hidden){ tourI=0; tourShow(); } }, 500);
   }
 
   // Nutri: dim while scrolling, hide while typing
@@ -8224,6 +8268,28 @@
       try{ document.getElementById('plPicker').scrollIntoView({block:'start'}); }catch(err){}
     });
   })();
+
+
+  /* ================= Play sections (Games, Yoga, Brain, Happy Day) ================= */
+  (function(){ const gt=document.getElementById('gameTab'); ['yogaTab','brainTab','happyTab'].forEach(id=>{ const n=document.getElementById(id); if(n) gt.appendChild(n); }); })();
+  function setPlayArea(area){
+    if(['games','yoga','brain','happy'].indexOf(area)<0) area='games';
+    playArea = area;
+    document.querySelectorAll('#playAreas .pa-btn').forEach(b=>b.classList.toggle('active', b.getAttribute('data-play-area')===area));
+    const gp = document.querySelector('#gameTab > .game-panel'); if(gp) gp.hidden = area!=='games';
+    document.getElementById('yogaTab').hidden = area!=='yoga';
+    document.getElementById('brainTab').hidden = area!=='brain';
+    document.getElementById('happyTab').hidden = area!=='happy';
+    if(area!=='yoga') yogaStopAll();
+    if(area!=='brain') brainStopAll();
+    if(area!=='games' && typeof fsPause==='function') fsPause();
+    if(area==='games') setPlayGame(activeGame);
+    if(area==='yoga') renderYoga();
+    if(area==='brain') renderBrain();
+    if(area==='happy') renderHappy();
+    if(mainTab==='game') setHash('#/play/'+area);
+  }
+  document.getElementById('playAreas').addEventListener('click', e=>{ const b=e.target.closest('[data-play-area]'); if(b) setPlayArea(b.getAttribute('data-play-area')); });
 
   /* ================= About Satvik ================= */
   const aboutEl = document.getElementById('aboutScreen');
